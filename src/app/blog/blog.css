@@ -99,6 +99,19 @@
   margin: 0.25rem 0 0.55rem;
 }
 
+.article-tags li:not(:last-child) {
+  position: relative;
+  border-inline-end: 0;
+}
+
+.article-tags li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: calc(50% - 0.55em);
+  inset-inline-end: 0;
+  border-inline-end: 1px solid var(--border);
+}
+
 .article-tags a {
   display: inline-flex;
   align-items: center;
