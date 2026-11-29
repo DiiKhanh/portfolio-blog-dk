@@ -6,28 +6,9 @@
 function NeuralParkingIllustration() {
     return (
         <svg viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="np-grad1" x1="0" y1="0" x2="800" y2="400">
-                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.15" />
-                    <stop offset="100%" stopColor="currentColor" stopOpacity="0.08" />
-                </linearGradient>
-                <linearGradient id="np-grad2" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="currentColor" />
-                    <stop offset="100%" stopColor="currentColor" />
-                </linearGradient>
-            </defs>
-            {/* Background */}
-            <rect width="800" height="400" fill="url(#np-grad1)" />
-            {/* Grid pattern */}
-            {Array.from({ length: 8 }).map((_, i) => (
-                <line key={`v${i}`} x1={100 * (i + 1)} y1="0" x2={100 * (i + 1)} y2="400" stroke="currentColor" strokeOpacity="0.06" strokeWidth="1" />
-            ))}
-            {Array.from({ length: 4 }).map((_, i) => (
-                <line key={`h${i}`} x1="0" y1={100 * (i + 1)} x2="800" y2={100 * (i + 1)} stroke="currentColor" strokeOpacity="0.06" strokeWidth="1" />
-            ))}
             {/* Camera/AI eye icon */}
-            <circle cx="400" cy="170" r="60" stroke="url(#np-grad2)" strokeWidth="3" fill="none" strokeOpacity="0.6" />
-            <circle cx="400" cy="170" r="40" stroke="url(#np-grad2)" strokeWidth="2" fill="none" strokeOpacity="0.4" />
+            <circle cx="400" cy="170" r="60" stroke="currentColor" strokeWidth="3" fill="none" strokeOpacity="0.8" />
+            <circle cx="400" cy="170" r="40" stroke="currentColor" strokeWidth="2" fill="none" strokeOpacity="0.4" />
             <circle cx="400" cy="170" r="18" fill="currentColor" fillOpacity="0.2" />
             <circle cx="400" cy="170" r="8" fill="currentColor" fillOpacity="0.5" />
             {/* Scanning lines */}
@@ -56,20 +37,9 @@ function NeuralParkingIllustration() {
 function TaskManagementIllustration() {
     return (
         <svg viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="tm-grad1" x1="0" y1="0" x2="800" y2="400">
-                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.12" />
-                    <stop offset="100%" stopColor="currentColor" stopOpacity="0.08" />
-                </linearGradient>
-                <linearGradient id="tm-grad2" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="currentColor" />
-                    <stop offset="100%" stopColor="currentColor" />
-                </linearGradient>
-            </defs>
-            <rect width="800" height="400" fill="url(#tm-grad1)" />
             {/* Map-like road path */}
-            <path d="M100 300 Q250 200 400 250 Q550 300 700 180" stroke="url(#tm-grad2)" strokeWidth="3" fill="none" strokeOpacity="0.3" strokeLinecap="round" />
-            <path d="M100 300 Q250 200 400 250 Q550 300 700 180" stroke="url(#tm-grad2)" strokeWidth="1" fill="none" strokeOpacity="0.15" strokeDasharray="8 6" />
+            <path d="M100 300 Q250 200 400 250 Q550 300 700 180" stroke="currentColor" strokeWidth="3" fill="none" strokeOpacity="0.3" strokeLinecap="round" />
+            <path d="M100 300 Q250 200 400 250 Q550 300 700 180" stroke="currentColor" strokeWidth="1" fill="none" strokeOpacity="0.15" strokeDasharray="8 6" />
             {/* Route markers */}
             {[[140, 280], [300, 220], [400, 250], [550, 270], [670, 195]].map(([cx, cy], i) => (
                 <g key={`marker${i}`}>
@@ -104,17 +74,6 @@ function TaskManagementIllustration() {
 function HousingPortalIllustration() {
     return (
         <svg viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="hp-grad1" x1="0" y1="0" x2="800" y2="400">
-                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.12" />
-                    <stop offset="100%" stopColor="currentColor" stopOpacity="0.06" />
-                </linearGradient>
-                <linearGradient id="hp-grad2" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="currentColor" />
-                    <stop offset="100%" stopColor="currentColor" />
-                </linearGradient>
-            </defs>
-            <rect width="800" height="400" fill="url(#hp-grad1)" />
             {/* Dashboard mockup - main panel */}
             <rect x="120" y="50" width="560" height="300" rx="16" fill="var(--background-secondary)" stroke="currentColor" strokeWidth="1" strokeOpacity="0.2" />
             {/* Sidebar */}
@@ -144,7 +103,7 @@ function HousingPortalIllustration() {
             ))}
             {/* RBAC icon */}
             <g transform="translate(700, 180)">
-                <circle r="30" fill="var(--background-secondary)" stroke="url(#hp-grad2)" strokeWidth="1.5" strokeOpacity="0.3" />
+                <circle r="30" fill="var(--background-secondary)" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.3" />
                 <path d="M0 -12 L0 -4 C0 6 -8 12 0 16 C8 12 0 6 0 -4Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.5" />
                 <rect x="-4" y="-2" width="8" height="6" rx="1" fill="none" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.6" />
                 <circle cx="0" cy="1" r="1.5" fill="currentColor" fillOpacity="0.6" />
@@ -156,17 +115,6 @@ function HousingPortalIllustration() {
 function GenZPlatformIllustration() {
     return (
         <svg viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="gz-grad1" x1="0" y1="0" x2="800" y2="400">
-                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.12" />
-                    <stop offset="100%" stopColor="currentColor" stopOpacity="0.08" />
-                </linearGradient>
-                <linearGradient id="gz-grad2" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="currentColor" />
-                    <stop offset="100%" stopColor="currentColor" />
-                </linearGradient>
-            </defs>
-            <rect width="800" height="400" fill="url(#gz-grad1)" />
             {/* Browser window */}
             <rect x="140" y="40" width="520" height="320" rx="16" fill="var(--background-secondary)" stroke="currentColor" strokeWidth="1" strokeOpacity="0.2" />
             {/* Browser dots */}
@@ -211,13 +159,6 @@ const illustrationMap: Record<string, React.FC> = {
 function DefaultIllustration() {
     return (
         <svg viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="df-grad" x1="0" y1="0" x2="800" y2="400">
-                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.1" />
-                    <stop offset="100%" stopColor="currentColor" stopOpacity="0.05" />
-                </linearGradient>
-            </defs>
-            <rect width="800" height="400" fill="url(#df-grad)" />
             <circle cx="400" cy="200" r="60" stroke="currentColor" strokeWidth="2" fill="none" strokeOpacity="0.2" />
             <circle cx="400" cy="200" r="30" stroke="currentColor" strokeWidth="2" fill="none" strokeOpacity="0.2" />
             <circle cx="400" cy="200" r="8" fill="currentColor" fillOpacity="0.3" />

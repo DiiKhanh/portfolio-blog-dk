@@ -43,6 +43,10 @@
   height: auto;
 }
 
+.project-art svg [stroke] {
+  vector-effect: non-scaling-stroke;
+}
+
 .case-page {
   padding-block: 1.4rem 2.75rem;
 }
