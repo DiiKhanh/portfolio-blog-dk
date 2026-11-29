@@ -3,9 +3,6 @@
 import { motion } from "framer-motion";
 import {
   ArrowDown,
-  Github,
-  Linkedin,
-  Mail,
   Briefcase,
   Users,
   FileText,
@@ -80,7 +77,7 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
             >
-              Hi, I'm <span className="gradient-text-animate">Khanh Pham</span>
+              Hi, I&apos;m <span className="gradient-text-animate">Khanh Pham</span>
             </motion.h1>
 
             {/* Subtitle */}
