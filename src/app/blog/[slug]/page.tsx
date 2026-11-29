@@ -8,10 +8,9 @@ import {
     extractHeadings,
     getRelatedPosts,
     getAdjacentPosts,
-    type BlogPost,
 } from "@/lib/blog";
 import {
-    GlassSidebar,
+    CourseSidebar,
     MDXComponents,
     TableOfContents,
     ReadingProgress,
@@ -19,10 +18,10 @@ import {
     RelatedPosts,
     PostNav,
     ShareButtons,
-    BackToTop,
 } from "@/components/blog";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { ArrowLeft, Calendar, Clock } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { BackToTop } from "@/components/ui/back-to-top";
 
 // Remark plugin: parse filename="..." from fenced code block meta strings
 function remarkCodeFilename() {
@@ -94,21 +93,27 @@ export default async function BlogPostPage({ params }: PageProps) {
 
     if (!post) notFound();
 
-    let courseMetadata = null;
-    if (post.category === "courses" && post.course) {
-        courseMetadata = await getCourseMetadata(post.course);
-    }
-
-    const hasSidebar = courseMetadata !== null;
+    const courseSlug = post.category === "courses" ? post.course : undefined;
+    const course = courseSlug ? await getCourseMetadata(courseSlug) : null;
     const headings = extractHeadings(post.content);
     const related = getRelatedPosts(post.slug, post.tags, allPosts, 2);
     const { prev, next } = getAdjacentPosts(post.slug, allPosts);
     const postUrl = `${SITE_URL}/blog/${slug}`;
 
+    const rail = course && courseSlug ? (
+        <CourseSidebar
+            key={slug}
+            course={course}
+            courseSlug={courseSlug}
+            activeSlug={post.slug}
+            publishedSlugs={new Set(allPosts.map((entry) => entry.slug))}
+        />
+    ) : headings.length > 0 ? <TableOfContents headings={headings} /> : null;
+
     return (
-        <main id="main-content" tabIndex={-1} className="min-h-screen relative z-10">
+        <main id="main-content" tabIndex={-1} className="frame post-page">
             <ReadingProgress />
-            <BackToTop />
+            <BackToTop threshold={500} />
 
             <script
                 type="application/ld+json"
@@ -127,132 +132,45 @@ export default async function BlogPostPage({ params }: PageProps) {
                 }}
             />
 
-            {hasSidebar && courseMetadata && (
-                <GlassSidebar
-                    courseTitle={courseMetadata.title}
-                    courseSlug={post.course!}
-                    chapters={courseMetadata.chapters}
-                />
-            )}
-
-            {!hasSidebar ? (
-                <div className="max-w-6xl mx-auto px-6 pt-28 pb-16 flex gap-10">
-                    <article className="min-w-0 flex-1 max-w-none">
-                        <PostContent
-                            post={post}
-                            slug={slug}
-                            postUrl={postUrl}
-                            related={related}
-                            prev={prev}
-                            next={next}
-                        />
-                    </article>
-                    <TableOfContents headings={headings} />
-                </div>
-            ) : (
-                <article className="blog-content pt-28">
-                    <PostContent
-                        post={post}
-                        slug={slug}
-                        postUrl={postUrl}
-                        related={related}
-                        prev={prev}
-                        next={next}
-                    />
-                </article>
-            )}
-        </main>
-    );
-}
-
-interface PostContentProps {
-    post: BlogPost;
-    slug: string;
-    postUrl: string;
-    related: BlogPost[];
-    prev: BlogPost | null;
-    next: BlogPost | null;
-}
-
-function PostContent({ post, slug, postUrl, related, prev, next }: PostContentProps) {
-    return (
-        <>
-            {/* ── Back link ── */}
-            <Link
-                href="/blog"
-                className="inline-flex items-center gap-2 text-sm text-foreground-muted hover:text-primary transition-colors duration-200 mb-10 group cursor-pointer"
-            >
-                <span className="group-hover:-translate-x-0.5 transition-transform duration-200">
-                    <ArrowLeft size={16} />
-                </span>
-                All posts
-            </Link>
-
-            {/* ── Article header ── */}
-            <header className="mb-10 pb-8 border-b border-glass-border">
-                {/* Tags */}
-                <div className="flex items-center gap-2 mb-5 flex-wrap">
-                    {post.tags?.map((tag) => (
-                        <Link
-                            key={tag}
-                            href={`/blog?tag=${encodeURIComponent(tag)}`}
-                            className="text-[11px] border border-glass-border text-foreground-muted px-2.5 py-1 rounded-full hover:border-primary/40 hover:text-primary transition-colors duration-200 cursor-pointer"
-                        >
-                            {tag}
-                        </Link>
-                    ))}
-                </div>
-
-                {/* Title */}
-                <h1 className="font-heading text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-4">
-                    {post.title}
-                </h1>
-
-                {/* Description */}
-                <p className="text-lg text-foreground-muted leading-relaxed mb-6">
-                    {post.description}
-                </p>
-
-                {/* Meta row */}
-                <div className="flex items-center justify-between flex-wrap gap-4">
-                    <div className="flex items-center gap-4 text-sm text-foreground-muted">
-                        <span className="flex items-center gap-1.5">
-                            <Calendar size={14} />
-                            <time dateTime={post.date}>
-                                {new Date(post.date).toLocaleDateString("en-US", {
-                                    month: "long",
-                                    day: "numeric",
-                                    year: "numeric",
-                                })}
-                            </time>
-                        </span>
-                        <span className="w-px h-4 bg-glass-border" aria-hidden="true" />
-                        <span className="flex items-center gap-1.5">
-                            <Clock size={14} />
-                            {post.readingTime}
-                        </span>
-                        <span className="w-px h-4 bg-glass-border" aria-hidden="true" />
-                        <span className="text-foreground-muted/70">Khanh Pham</span>
-                    </div>
-
-                    {/* Share buttons */}
+            <article className={rail ? "post-layout post-layout-with-rail" : "post-layout"}>
+                <header className="post-header">
+                    <Link href="/blog" className="text-action">
+                        <ArrowLeft size={16} aria-hidden="true" /> All posts
+                    </Link>
+                    {post.tags.length > 0 && (
+                        <ul className="inline-list article-tags" aria-label="Tags" role="list">
+                            {post.tags.map((tag) => (
+                                <li key={tag}>
+                                    <Link href={`/blog?tag=${encodeURIComponent(tag)}`}>{tag}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                    <h1 className="display-heading post-title">{post.title}</h1>
+                    <p className="lede">{post.description}</p>
+                    <p className="eyebrow mt-4">
+                        Khanh Pham · <time dateTime={post.date}>
+                            {new Date(post.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                        </time> · {post.readingTime}
+                    </p>
                     <ShareButtons url={postUrl} title={post.title} />
+                </header>
+
+                {rail}
+
+                <div className="post-body">
+                    <div className="prose-blog reading-measure">
+                        <MDXRemote
+                            source={post.content}
+                            components={MDXComponents}
+                            options={{ mdxOptions: { remarkPlugins: [remarkCodeFilename] } }}
+                        />
+                    </div>
+                    <AuthorBio />
+                    <RelatedPosts posts={related} />
+                    <PostNav prev={prev} next={next} />
                 </div>
-            </header>
-
-            {/* ── MDX Content ── */}
-            <div className="prose-blog">
-                <MDXRemote
-                    source={post.content}
-                    components={MDXComponents}
-                    options={{ mdxOptions: { remarkPlugins: [remarkCodeFilename] } }}
-                />
-            </div>
-
-            {/* ── Post footer ── */}
-            <AuthorBio />
-            <RelatedPosts posts={related} />
-            <PostNav prev={prev} next={next} />
-        </>
+            </article>
+        </main>
     );
 }

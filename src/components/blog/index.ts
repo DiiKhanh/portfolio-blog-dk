@@ -1,5 +1,5 @@
 export { TreeNavigation } from "./tree-navigation";
-export { GlassSidebar } from "./glass-sidebar";
+export { CourseSidebar } from "./course-sidebar";
 export { CodeBlock } from "./code-block";
 export { LevelBadge } from "./level-badge";
 export { MDXComponents } from "./mdx-component";
@@ -10,4 +10,3 @@ export { AuthorBio } from "./author-bio";
 export { RelatedPosts } from "./related-posts";
 export { PostNav } from "./post-nav";
 export { ShareButtons } from "./share-buttons";
-export { BackToTop } from "./back-to-top";

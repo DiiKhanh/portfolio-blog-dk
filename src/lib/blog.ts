@@ -208,18 +208,18 @@ export function extractHeadings(content: string): TocHeading[] {
     const h3Match = line.match(/^###\s+(.+)$/);
 
     if (h3Match) {
-      const text = h3Match[1].trim();
-      headings.push({ id: slugify(text), text, level: 3 });
+      const text = h3Match[1].replace(/`/g, "").trim();
+      headings.push({ id: slugifyHeading(text), text, level: 3 });
     } else if (h2Match) {
-      const text = h2Match[1].trim();
-      headings.push({ id: slugify(text), text, level: 2 });
+      const text = h2Match[1].replace(/`/g, "").trim();
+      headings.push({ id: slugifyHeading(text), text, level: 2 });
     }
   }
 
   return headings;
 }
 
-function slugify(text: string): string {
+export function slugifyHeading(text: string): string {
   return text
     .toLowerCase()
     .replace(/[^\w\s-]/g, "")
