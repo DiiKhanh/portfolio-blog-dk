@@ -77,8 +77,11 @@ body {
 
 a {
   color: var(--primary);
-  text-decoration: underline;
   text-underline-offset: 0.18em;
+}
+
+.reading-measure a:not(.heading-anchor) {
+  text-decoration-line: underline;
 }
 
 a, button, summary {
@@ -106,7 +109,7 @@ button, summary {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0 0.75rem;
+  gap: 0 1.5rem;
   min-height: var(--masthead-height);
   padding-block: 0.35rem;
 }
@@ -114,7 +117,7 @@ button, summary {
 .masthead-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 0.7rem;
+  gap: 0 1.6rem;
   margin-inline-start: auto;
 }
 
@@ -134,10 +137,11 @@ button, summary {
   font-weight: 690;
 }
 
-.masthead a[aria-current]:not(.skip-link),
+.masthead-links a[aria-current],
 body:has(#projects:target) .nav-work,
 body:has(#contact:target) .nav-contact {
   color: var(--primary);
+  text-decoration-line: underline;
   text-decoration-thickness: 2px;
 }
 
@@ -252,8 +256,16 @@ body:has(#contact:target) .nav-contact {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  a:hover {
-    text-decoration-thickness: 2px;
+  a:not(:where(.wordmark, .filled-action, .quiet-control, .post-rail a)):hover {
+    text-decoration-line: underline;
+  }
+
+  .masthead .wordmark:hover {
+    color: var(--primary);
+  }
+
+  .filled-action:hover {
+    background: color-mix(in srgb, var(--primary) 94%, var(--on-primary));
   }
 
   .text-action:hover .action-arrow {
@@ -273,8 +285,8 @@ body:has(#contact:target) .nav-contact {
 
   html { scroll-padding-top: 0.75rem; }
   .masthead { position: static; }
-  .masthead-inner { gap: 0 0.55rem; }
-  .masthead-links { gap: 0 0.65rem; }
+  .masthead-inner { gap: 0 1rem; }
+  .masthead-links { gap: 0 0.75rem; }
   .masthead a:not(.skip-link) { font-size: 0.925rem; }
   .display-heading { font-size: clamp(1.9rem, 8.8vw, 2.85rem); }
   .page-intro { padding-block: 1.35rem 1.5rem; }
@@ -282,7 +294,7 @@ body:has(#contact:target) .nav-contact {
   .section-rule { padding-block: 1.1rem 1.4rem; }
 }
 
-@media (max-width: 22rem) {
+@media (max-width: 23rem) {
   .masthead .wordmark { flex-basis: 100%; }
   .masthead-links { margin-inline-start: 0; }
   .masthead .icon-control { margin-inline-start: auto; }

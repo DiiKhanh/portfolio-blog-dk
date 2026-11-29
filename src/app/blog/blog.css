@@ -30,8 +30,7 @@
 }
 
 .tag-buttons [aria-pressed="true"] {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+  box-shadow: inset 0 0 0 1px var(--primary);
 }
 
 .tag-select {
@@ -171,11 +170,16 @@
 .post-rail a {
   display: flex;
   align-items: center;
+  padding-inline-start: 0.45rem;
+  border-inline-start: 2px solid transparent;
+  color: var(--foreground-muted);
 }
 
 .post-rail [aria-current] {
+  border-inline-start-color: var(--primary);
+  color: var(--primary);
+  background: var(--background-secondary);
   font-weight: 700;
-  text-decoration-thickness: 2px;
 }
 
 .post-rail summary {
@@ -264,7 +268,8 @@
 @media (hover: hover) and (pointer: fine) {
   .heading-anchor { opacity: 0; }
   .prose-blog :is(h2,h3):hover .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
-  .tag-buttons button:hover, .quiet-control:hover { background: var(--background-secondary); }
+  .tag-buttons button:hover, .quiet-control:hover, .post-rail a:hover { background: var(--background-secondary); }
+  .post-rail a:hover { color: var(--primary); }
 }
 
 .inline-code {

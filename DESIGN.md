@@ -16,7 +16,7 @@ The portfolio opens with a short statement of what Khanh builds and two actions.
 | Illustration ground | `#DFEBFF` | `#233552` |
 | Illustration ink | `#2248A1` | `#D1EC73` |
 
-Use rules to separate sections and list rows. Reserve tinted surfaces for code, inputs, and selection. Give links and the current navigation item underlines. The accent also supplies the visible keyboard focus outline. Syntax highlighting has a palette for each theme.
+Use rules to separate sections and list rows. Reserve tinted surfaces for code, inputs, and selection. Underline inline prose links and the current masthead link. Use accent color, text weight, borders, and active markers to identify other actions. Hover feedback appears through an underline, a color change, or a tinted surface. Keyboard focus uses an accent outline. Syntax highlighting has a palette for each theme.
 
 ## Type and layout
 
