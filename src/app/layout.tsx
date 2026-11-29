@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/sections/navbar";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { GITHUB_PROFILE_URL } from "@/lib/profile";
 import "./globals.css";
 
 const SITE_URL = "https://portfolio-blog-dk.vercel.app";
@@ -88,7 +89,7 @@ const personJsonLd = {
     "Software Engineer specializing in React, Next.js, Golang, and Flutter. Building reliable web, mobile, and backend systems.",
   email: "duykhanh.030803@gmail.com",
   sameAs: [
-    "https://github.com/DiiKhanh",
+    GITHUB_PROFILE_URL,
     "https://www.linkedin.com/in/duykhanh030803/",
     "https://www.facebook.com/dikhanhnek/",
   ],

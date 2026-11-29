@@ -1,53 +1,16 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Github, Linkedin, Heart } from "lucide-react";
-import Link from "next/link";
-
-const socialLinks = [
-    { icon: Github, href: "https://github.com/DiiKhanh", label: "GitHub" },
-    { icon: Linkedin, href: "https://linkedin.com/in/duykhanh030803", label: "LinkedIn" }
-];
+import { GITHUB_PROFILE_URL } from "@/lib/profile";
 
 export function Footer() {
     return (
-        <footer className="relative z-10 border-t border-border">
-            <div className="max-w-6xl mx-auto px-6 py-12">
-                <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-                    {/* Logo & Copyright */}
-                    <div className="text-center md:text-left">
-                        <Link
-                            href="/"
-                            className="font-heading text-2xl font-bold gradient-text-animate inline-block mb-2"
-                        >
-                            DK.dev
-                        </Link>
-                        <p className="text-sm text-foreground-muted flex items-center gap-1 justify-center md:justify-start">
-                            Made with <Heart className="w-4 h-4 text-red-500 fill-current" /> by Khanh Pham
-                        </p>
-                        <p className="text-sm text-foreground-muted mt-1">
-                            © {new Date().getFullYear()} All rights reserved.
-                        </p>
-                    </div>
-
-                    {/* Social Links */}
-                    <div className="flex items-center gap-4">
-                        {socialLinks.map((social) => (
-                            <motion.a
-                                key={social.label}
-                                href={social.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="w-10 h-10 rounded-full glass flex items-center justify-center text-foreground-muted hover:text-primary transition-colors cursor-pointer"
-                                whileHover={{ y: -2 }}
-                                aria-label={social.label}
-                            >
-                                <social.icon className="w-5 h-5" />
-                            </motion.a>
-                        ))}
-                    </div>
-                </div>
-            </div>
+        <footer className="frame section-rule home-footer">
+            <p className="eyebrow">© {new Date().getFullYear()} Khanh Pham</p>
+            <nav className="action-row" aria-label="Portfolio sections and profiles">
+                <a className="text-action" href="#about">About</a>
+                <a className="text-action" href="#skills">Skills</a>
+                <a className="text-action" href="#experience">Experience</a>
+                <a className="text-action" href={GITHUB_PROFILE_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a className="text-action" href="https://linkedin.com/in/duykhanh030803" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </nav>
         </footer>
     );
 }

@@ -1184,3 +1184,22 @@ body:has(#contact:target) .nav-contact {
     transform: none;
   }
 }
+
+.inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  margin-top: 0.55rem;
+  color: var(--foreground-muted);
+  font: 500 0.79rem/1.5 var(--font-mono);
+}
+
+.inline-list li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.inline-list li:not(:last-child) {
+  border-inline-end: 1px solid var(--border);
+  padding-inline-end: 0.65rem;
+}
