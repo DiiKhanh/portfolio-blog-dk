@@ -109,7 +109,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <main className="relative">
+    <main id="main-content" tabIndex={-1} className="relative">
       <AnimatedSection className="section pt-32 pb-24">
         <div className="max-w-5xl lg:max-w-6xl mx-auto">
           {/* Back link */}

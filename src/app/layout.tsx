@@ -1,25 +1,7 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Navbar } from "@/components/sections/navbar";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 const SITE_URL = "https://portfolio-blog-dk.vercel.app";
 
@@ -156,23 +138,14 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-        className={`${spaceGrotesk.variable} ${dmSans.variable} ${jetbrainsMono.variable} antialiased`}
-      >
+      <body>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
-          {/* Grid Background */}
-          <div className="grid-background" aria-hidden="true" />
-
-          {/* Mesh Gradient Decorations */}
-          <div className="mesh-gradient-top-left" aria-hidden="true" />
-          <div className="mesh-gradient-bottom-right" aria-hidden="true" />
-          <div className="mesh-gradient-center" aria-hidden="true" />
-
+          <Navbar />
           {children}
         </ThemeProvider>
       </body>

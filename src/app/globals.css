@@ -5,66 +5,52 @@
    ============================================ */
 
 :root {
-  /* Dark Mode Colors (Default) */
-  --background: #050510;
-  --background-secondary: #0A0E27;
-  --foreground: #E0E0FF;
-  --foreground-muted: #9CA3AF;
+  color-scheme: light;
+  --background: #f4f7ff;
+  --background-secondary: #e6edfc;
+  --foreground: #142343;
+  --foreground-muted: #485d81;
+  --primary: #2248a1;
+  --on-primary: #f7faff;
+  --border: #b8c5df;
+  --art: #dfebff;
+  --art-ink: #2248a1;
 
-  /* Primary Colors - Professional Cyan-Blue-Green Palette */
-  --primary: #00D9FF;
-  --primary-hover: #00C7E6;
-  --secondary: #0EA5E9;
-  --accent: #10B981;
-
-  /* UI Colors */
-  --border: #333344;
-  --card: rgba(255, 255, 255, 0.05);
-  --card-hover: rgba(255, 255, 255, 0.1);
-
-  /* Glass Effect */
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-
-  /* Pro Card (Solid Dark Style) */
-  --pro-card-bg: #111827;
-  --pro-card-bg-hover: #1e293b;
-  --pro-card-border: rgba(0, 217, 255, 0.3);
-  --pro-card-border-hover: rgba(0, 217, 255, 0.6);
-  --pro-card-glow: 0 0 40px -12px rgba(0, 217, 255, 0.4);
-  --pro-card-glow-hover: 0 0 60px -8px rgba(0, 217, 255, 0.6);
-
-  /* Grid Pattern */
-  --grid-color: rgba(255, 255, 255, 0.03);
+  --frame: 62rem;
+  --gutter: 2.5rem;
+  --measure: 65ch;
+  --masthead-height: 4.3rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press-in: 160ms;
+  --press-out: 100ms;
+  --arrow-time: 135ms;
 }
 
-.light {
-  --background: #F8FAFC;
-  --background-secondary: #FFFFFF;
-  --foreground: #0F172A;
-  --foreground-muted: #64748B;
+.dark {
+  color-scheme: dark;
+  --background: #121b2b;
+  --background-secondary: #1e2c45;
+  --foreground: #eff4ff;
+  --foreground-muted: #b0c0dc;
+  --primary: #d1ec73;
+  --on-primary: #19230d;
+  --border: #4b5c7b;
+  --art: #233552;
+  --art-ink: #d1ec73;
+}
 
-  --primary: #0EA5E9;
-  --primary-hover: #0284C7;
-  --secondary: #06B6D4;
-  --accent: #10B981;
-
-  --border: #E2E8F0;
-  --card: rgba(255, 255, 255, 0.8);
-  --card-hover: rgba(255, 255, 255, 0.95);
-
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(0, 0, 0, 0.1);
-
-  /* Pro Card (Light Mode) */
-  --pro-card-bg: #FFFFFF;
-  --pro-card-bg-hover: #F8FAFC;
-  --pro-card-border: rgba(14, 165, 233, 0.3);
-  --pro-card-border-hover: rgba(14, 165, 233, 0.5);
-  --pro-card-glow: 0 4px 24px -8px rgba(14, 165, 233, 0.15);
-  --pro-card-glow-hover: 0 8px 32px -8px rgba(14, 165, 233, 0.25);
-
-  --grid-color: rgba(0, 0, 0, 0.03);
+:root {
+  --primary-hover: var(--primary);
+  --secondary: var(--primary);
+  --accent: var(--primary);
+  --card: var(--background);
+  --card-hover: var(--background-secondary);
+  --glass-bg: var(--background-secondary);
+  --glass-border: var(--border);
+  --pro-card-bg: var(--background);
+  --pro-card-bg-hover: var(--background-secondary);
+  --pro-card-border: var(--border);
+  --pro-card-border-hover: var(--primary);
 }
 
 /* ============================================
@@ -89,16 +75,20 @@
   --color-glass-bg: var(--glass-bg);
   --color-glass-border: var(--glass-border);
 
-  --font-heading: "Space Grotesk", sans-serif;
-  --font-body: "DM Sans", sans-serif;
+  --font-body: system-ui, sans-serif;
+  --font-heading: system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 }
 
 /* ============================================
    BASE STYLES
    ============================================ */
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--masthead-height) + 0.75rem);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -106,75 +96,225 @@ body {
   color: var(--foreground);
   font-family: var(--font-body);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-wrap: anywhere;
 }
 
-/* ============================================
-   GRID LINES BACKGROUND
-   ============================================ */
-
-.grid-background {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-image:
-    linear-gradient(var(--grid-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none;
+::selection {
+  color: var(--on-primary);
+  background: var(--primary);
 }
 
-/* ============================================
-   MESH GRADIENT DECORATIONS
-   ============================================ */
-
-.mesh-gradient-top-left {
-  position: fixed;
-  top: -200px;
-  left: -200px;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(0, 217, 255, 0.15) 0%, transparent 70%);
-  filter: blur(60px);
-  pointer-events: none;
-  z-index: 0;
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
-.mesh-gradient-bottom-right {
-  position: fixed;
-  bottom: -200px;
-  right: -200px;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
-  filter: blur(60px);
-  pointer-events: none;
-  z-index: 0;
+a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
-.mesh-gradient-center {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 800px;
-  height: 800px;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, transparent 70%);
-  filter: blur(80px);
-  pointer-events: none;
-  z-index: 0;
+a, button, summary {
+  touch-action: manipulation;
 }
 
-.light .mesh-gradient-top-left {
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+button, summary {
+  cursor: pointer;
 }
 
-.light .mesh-gradient-bottom-right {
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+.frame {
+  width: min(100% - 2 * var(--gutter), var(--frame));
+  margin-inline: auto;
 }
 
-.light .mesh-gradient-center {
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  min-height: var(--masthead-height);
+  padding-block: 0.35rem;
+}
+
+.masthead-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7rem;
+  margin-inline-start: auto;
+}
+
+.masthead a:not(.skip-link) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--foreground);
+}
+
+.masthead .wordmark {
+  font-weight: 690;
+}
+
+.masthead a[aria-current]:not(.skip-link),
+body:has(#projects:target) .nav-work,
+body:has(#contact:target) .nav-contact {
+  color: var(--primary);
+  text-decoration-thickness: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  inset: 0.5rem auto auto var(--gutter);
+  z-index: 1;
+  padding: 0.5rem 0.75rem;
+  background: var(--background);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+}
+
+.icon-control {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  color: var(--primary);
+  background: var(--background);
+}
+
+.icon-control:active {
+  background: var(--background-secondary);
+}
+
+.eyebrow {
+  color: var(--foreground-muted);
+  font: 650 0.79rem/1.45 var(--font-mono);
+}
+
+.display-heading {
+  max-width: 18ch;
+  font-size: clamp(2.45rem, 6vw, 4.6rem);
+  font-weight: 740;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  word-spacing: 0.025em;
+}
+
+.eyebrow + .display-heading {
+  margin-top: 0.5rem;
+}
+
+.page-intro {
+  padding-block: 3rem 2.65rem;
+}
+
+.lede {
+  max-width: 45ch;
+  margin-top: 1rem;
+  color: var(--foreground-muted);
+  font-size: clamp(1.0625rem, 2.4vw, 1.25rem);
+  line-height: 1.56;
+}
+
+.section-rule {
+  padding-block: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.reading-measure {
+  max-width: var(--measure);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.1rem;
+}
+
+.filled-action, .text-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 650;
+  border-radius: 0.3rem;
+}
+
+.filled-action {
+  padding: 0.5rem 0.9rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  transition: transform var(--press-out) var(--ease-out);
+}
+
+:is(.filled-action, .text-action):active {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.filled-action:active:not(:focus-visible) {
+  transform: scale(0.97);
+  transition-duration: var(--press-in);
+}
+
+.action-arrow {
+  flex: none;
+  transition: transform var(--arrow-time) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .text-action:hover .action-arrow {
+    transform: translateX(3px);
+  }
+
+  .icon-control:hover {
+    border-color: var(--primary);
+  }
+}
+
+@media (max-width: 42rem) {
+  :root {
+    --gutter: 1rem;
+    --masthead-height: 3.65rem;
+  }
+
+  html { scroll-padding-top: 0.75rem; }
+  .masthead { position: static; }
+  .masthead-inner { gap: 0 0.55rem; }
+  .masthead-links { gap: 0 0.65rem; }
+  .masthead a:not(.skip-link) { font-size: 0.925rem; }
+  .display-heading { font-size: clamp(1.9rem, 8.8vw, 2.85rem); }
+  .page-intro { padding-block: 1.35rem 1.5rem; }
+  .lede { margin-top: 0.7rem; }
+  .section-rule { padding-block: 1.1rem 1.4rem; }
+}
+
+@media (max-width: 22rem) {
+  .masthead .wordmark { flex-basis: 100%; }
+  .masthead-links { margin-inline-start: 0; }
+  .masthead .icon-control { margin-inline-start: auto; }
 }
 
 /* ============================================
@@ -1037,4 +1177,10 @@ body {
 .prose-blog strong {
   font-weight: 600;
   color: var(--foreground);
+}
+@media (prefers-reduced-motion: reduce) {
+  .filled-action:active:not(:focus-visible),
+  .text-action:hover .action-arrow {
+    transform: none;
+  }
 }

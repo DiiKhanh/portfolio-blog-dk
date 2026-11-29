@@ -1,4 +1,3 @@
-import { Navbar } from "@/components/sections/navbar";
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
 import { Skills } from "@/components/sections/skills";
@@ -10,8 +9,7 @@ import { BackToTop } from "@/components/ui/back-to-top";
 
 export default function Home() {
   return (
-    <main className="relative">
-      <Navbar />
+    <main id="main-content" tabIndex={-1} className="relative">
       <Hero />
       <About />
       <Skills />

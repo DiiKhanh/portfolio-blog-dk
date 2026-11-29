@@ -163,7 +163,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         .sort((a, b) => b - a);
 
     return (
-        <main className="min-h-screen relative z-10">
+        <main id="main-content" tabIndex={-1} className="min-h-screen relative z-10">
             {/* ── Author intro ── */}
             <header className="pt-32 pb-10 px-6">
                 <div className="max-w-3xl mx-auto">

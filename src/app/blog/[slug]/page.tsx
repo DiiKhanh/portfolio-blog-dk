@@ -106,7 +106,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     const postUrl = `${SITE_URL}/blog/${slug}`;
 
     return (
-        <main className="min-h-screen relative z-10">
+        <main id="main-content" tabIndex={-1} className="min-h-screen relative z-10">
             <ReadingProgress />
             <BackToTop />
 
