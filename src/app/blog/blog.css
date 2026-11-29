@@ -17,6 +17,7 @@
 }
 
 .tag-buttons button, .quiet-control, .tag-select select {
+  min-width: 2.75rem;
   min-height: 2.75rem;
   padding: 0.35rem 0.55rem;
   border-radius: 0.3rem;
@@ -115,6 +116,7 @@
 .article-tags a {
   display: inline-flex;
   align-items: center;
+  min-width: 2.75rem;
   min-height: 2.75rem;
 }
 
@@ -131,13 +133,13 @@
 .quiet-control {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   border: 1px solid var(--border);
   font-size: 0.875rem;
 }
 
 .quiet-control:is(button) {
   min-width: 5.75rem;
-  justify-content: center;
 }
 
 .post-rail {
