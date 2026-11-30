@@ -14,9 +14,13 @@ export function ReadingProgress() {
         }
 
         window.addEventListener("scroll", updateProgress, { passive: true });
+        window.addEventListener("resize", updateProgress);
         updateProgress();
 
-        return () => window.removeEventListener("scroll", updateProgress);
+        return () => {
+            window.removeEventListener("scroll", updateProgress);
+            window.removeEventListener("resize", updateProgress);
+        };
     }, []);
 
     return (
@@ -25,7 +29,7 @@ export function ReadingProgress() {
             aria-hidden="true"
         >
             <div
-                className="h-full bg-linear-to-r from-primary to-accent transition-[width] duration-100"
+                className="h-full bg-primary"
                 style={{ width: `${progress}%` }}
             />
         </div>

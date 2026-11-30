@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { motion, type Variants } from "framer-motion";
 import { useReducedMotion } from "framer-motion";
 
@@ -34,11 +34,7 @@ export function AnimatedSection({
     id,
 }: AnimatedSectionProps) {
     const shouldReduceMotion = useReducedMotion();
-    const [isMounted, setIsMounted] = useState(false);
-
-    useEffect(() => {
-        setIsMounted(true);
-    }, []);
+    const isMounted = useHydrated();
 
     // Before hydration, render without animation styles to match server
     if (!isMounted) {

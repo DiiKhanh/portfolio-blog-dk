@@ -1,0 +1,127 @@
+.project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  margin-top: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+}
+
+.project-card-copy {
+  padding: 1.4rem 1.55rem;
+}
+
+.project-card h3 {
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+}
+
+.project-card p {
+  max-width: 55ch;
+  margin-top: 0.55rem;
+  color: var(--foreground-muted);
+}
+
+.project-art {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  border-inline-start: 1px solid var(--border);
+  border-radius: 0 0.3rem 0.3rem 0;
+  color: var(--art-ink);
+  background-color: var(--art);
+  background-image:
+    linear-gradient(color-mix(in srgb, currentColor 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, currentColor 9%, transparent) 1px, transparent 1px);
+  background-position: center;
+  background-size: 1.2rem 1.2rem;
+}
+
+.project-art svg {
+  width: min(90%, 23rem);
+  height: auto;
+}
+
+.project-art svg [stroke] {
+  vector-effect: non-scaling-stroke;
+}
+
+.case-page {
+  padding-block: 1.4rem 2.75rem;
+}
+
+.case-header {
+  padding-block: 0.55rem 1.5rem;
+}
+
+.case-title {
+  font-size: clamp(2rem, 5.95vw, 4.35rem);
+}
+
+.case-page .project-art {
+  min-height: 9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+}
+
+.case-page .project-art svg {
+  width: min(90%, 18rem);
+}
+
+.case-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 1.7rem;
+  gap: 2rem;
+  align-items: start;
+}
+
+.case-body-with-details {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.43fr);
+}
+
+.case-body h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.case-details {
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 1.15rem;
+  color: var(--foreground-muted);
+}
+
+.case-details dl > div + div {
+  margin-top: 0.85rem;
+}
+
+.case-details dd {
+  margin-top: 0.15rem;
+}
+
+.case-details .inline-list {
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 42rem) {
+  .project-card, .case-body-with-details { grid-template-columns: minmax(0, 1fr); }
+  .project-card-copy { padding: 1rem; }
+  .project-card .project-art {
+    border-inline-start: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 0.3rem 0.3rem;
+  }
+
+  .project-card .project-art, .case-page .project-art { min-height: 7.2rem; }
+  .project-card .project-art svg, .case-page .project-art svg { width: min(85%, 15rem); }
+  .case-page { padding-block: 1.35rem 1.5rem; }
+  .case-title { font-size: clamp(1.9rem, 8.8vw, 2.85rem); }
+  .case-body { gap: 1.2rem; margin-top: 1.25rem; }
+  .case-details {
+    border-inline-start: 0;
+    border-top: 1px solid var(--border);
+    padding: 0.85rem 0 0;
+  }
+}

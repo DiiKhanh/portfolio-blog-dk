@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Navbar } from "@/components/sections/navbar";
+import "./blog.css";
 
 export const metadata: Metadata = {
     other: {
@@ -20,7 +20,6 @@ export default function BlogLayout({
                 title="Khanh Pham Blog"
                 href="/blog/rss.xml"
             />
-            <Navbar />
             {children}
         </>
     );
