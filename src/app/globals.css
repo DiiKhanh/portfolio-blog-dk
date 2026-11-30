@@ -328,7 +328,3 @@ body:has(#contact:target) .nav-contact {
   max-width: 100%;
 }
 
-.inline-list li:not(:last-child) {
-  border-inline-end: 1px solid var(--border);
-  padding-inline-end: 0.65rem;
-}
