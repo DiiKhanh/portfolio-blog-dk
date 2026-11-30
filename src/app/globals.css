@@ -294,7 +294,7 @@ body:has(#contact:target) .nav-contact {
   .section-rule { padding-block: 1.1rem 1.4rem; }
 }
 
-@media (max-width: 23rem) {
+@media (max-width: 28rem) {
   .masthead .wordmark { flex-basis: 100%; }
   .masthead-links { margin-inline-start: 0; }
   .masthead .icon-control { margin-inline-start: auto; }

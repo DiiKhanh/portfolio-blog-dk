@@ -19,6 +19,7 @@ export function Navbar() {
                 <nav className="masthead-links" aria-label="Main navigation">
                     <Link href="/#projects" className="nav-work" aria-current={inProject ? "true" : undefined}>Work</Link>
                     <Link href="/blog" aria-current={inBlog ? (pathname === "/blog" ? "page" : "true") : undefined}>Writing</Link>
+                    <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined}>Services</Link>
                     <Link href="/#contact" className="nav-contact">Contact</Link>
                 </nav>
                 <ThemeToggle />
