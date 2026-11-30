@@ -29,6 +29,7 @@ Use rules to separate sections and list rows. Reserve tinted surfaces for code, 
 
 - **Home.** Keep the intro open. Follow it with selected work, then About, Skills, Experience, and Contact. Project cards show up to three technologies. The CV is available under About. Contact is the destination for the second hero action.
 - **Work.** Start with the project title and summary, then show a bounded illustration. Place the overview and contributions alongside a compact details rail on wide screens. Stack details after the narrative on phones. Omit metadata groups and contributions when their data is absent.
+- **Services.** Open with who the work is for and an email action. Follow with offer cards that link related case studies, a numbered process, and a closing email action. Offers carry no prices, testimonials, or availability promises.
 - **Writing.** Feature the latest post on the unfiltered listing. Group the remaining posts by year. The tag filter uses buttons on desktop and a native select on phones. Place the article outline or course navigation in a left rail on wide screens and in a disclosure between the header and prose on phones. Keep code scrolling within the code block. Course lessons with no published article appear as text.
 
 ## Feedback and motion
@@ -39,4 +40,4 @@ A secondary action moves only its arrow `3px` over `135ms` with the same easing.
 
 Reduced motion removes transforms and transitions from this feedback. Focus outlines, active insets, links, and selected states remain visible.
 
-The shared tokens and interactions live in [globals.css](src/app/globals.css). Route styles live in [home.css](src/app/home.css), [project.css](src/app/projects/project.css), and [blog.css](src/app/blog/blog.css).
+The shared tokens and interactions live in [globals.css](src/app/globals.css). Route styles live in [home.css](src/app/home.css), [project.css](src/app/projects/project.css), [services.css](src/app/services/services.css), and [blog.css](src/app/blog/blog.css).

@@ -1,4 +1,5 @@
 import { getAllPosts } from "@/lib/blog";
+import { CONTACT_EMAIL } from "@/lib/profile";
 
 const SITE_URL = "https://portfolio-blog-dk.vercel.app";
 const AUTHOR = "Khanh Pham";
@@ -18,7 +19,7 @@ export async function GET() {
       <guid isPermaLink="true">${postUrl}</guid>
       <description><![CDATA[${post.description}]]></description>
       <pubDate>${pubDate}</pubDate>
-      <author>khanh.pham@stacktech.org (${AUTHOR})</author>
+      <author>${CONTACT_EMAIL} (${AUTHOR})</author>
       ${post.tags.map((t) => `<category>${t}</category>`).join("\n      ")}
     </item>`.trim();
         })
@@ -31,7 +32,7 @@ export async function GET() {
     <link>${SITE_URL}/blog</link>
     <description>Notes on software engineering — React, TypeScript, Go, and lessons from shipping real products.</description>
     <language>en</language>
-    <managingEditor>khanh.pham@stacktech.org (${AUTHOR})</managingEditor>
+    <managingEditor>${CONTACT_EMAIL} (${AUTHOR})</managingEditor>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${SITE_URL}/blog/rss.xml" rel="self" type="application/rss+xml"/>
     ${items}

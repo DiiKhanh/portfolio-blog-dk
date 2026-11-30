@@ -1,11 +1,5 @@
 import { FileText } from "lucide-react";
 
-const stats = [
-    { value: "1+", label: "Years Coding" },
-    { value: "8+", label: "Projects Shipped" },
-    { value: "999+", label: "Cups of Coffee" },
-];
-
 export function About() {
     return (
         <section className="frame section-rule home-columns" id="about" tabIndex={-1} aria-labelledby="about-title">
@@ -31,14 +25,6 @@ export function About() {
                     and empathy for end users and teammates. Every project is a chance to learn,
                     communicate better and raise the bar for quality.
                 </p>
-                <dl className="about-stats">
-                    {stats.map(({ label, value }) => (
-                        <div key={label} className="flex flex-col-reverse">
-                            <dt className="eyebrow">{label}</dt>
-                            <dd className="text-xl font-semibold">{value}</dd>
-                        </div>
-                    ))}
-                </dl>
             </div>
         </section>
     );
