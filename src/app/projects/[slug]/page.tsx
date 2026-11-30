@@ -161,6 +161,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           )}
         </div>
       </article>
+      <div className="case-closing">
+        <Link href="/services" className="text-action">See services</Link>
+      </div>
     </main>
   );
 }
