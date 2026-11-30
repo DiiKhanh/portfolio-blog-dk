@@ -149,7 +149,37 @@ function GenZPlatformIllustration() {
     );
 }
 
+function WorklaneIllustration() {
+    return (
+        <svg viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(400 216) scale(1.12) translate(-400 -216)">
+            {/* One-time passcode cells */}
+            {["4", "8", "2", "9", "1", "6"].map((digit, i) => (
+                <g key={`cell${i}`}>
+                    <rect x={220 + i * 62} y="70" width="48" height="60" rx="8" fill="var(--background-secondary)" stroke="currentColor" strokeWidth="1.5" strokeOpacity={i < 4 ? "0.6" : "0.3"} />
+                    <text x={244 + i * 62} y="110" textAnchor="middle" fill="currentColor" fontSize="24" fontFamily="monospace" fontWeight="600" opacity={i < 4 ? "0.8" : "0.25"}>{i < 4 ? digit : "•"}</text>
+                </g>
+            ))}
+            {/* API to queue to delivery */}
+            <circle cx="170" cy="250" r="22" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.5" />
+            <text x="170" y="256" textAnchor="middle" fill="currentColor" fontSize="15" fontFamily="monospace" fontWeight="600" opacity="0.8">202</text>
+            <line x1="196" y1="250" x2="560" y2="250" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.35" strokeDasharray="6 6" />
+            {[290, 350, 410, 470].map((x, i) => (
+                <rect key={`event${i}`} x={x - 14} y="236" width="28" height="28" rx="5" fill="currentColor" fillOpacity={0.12 + i * 0.08} stroke="currentColor" strokeWidth="1" strokeOpacity="0.4" />
+            ))}
+            {/* Delivered email */}
+            <rect x="572" y="222" width="80" height="56" rx="8" fill="var(--background-secondary)" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.6" />
+            <path d="M574 226 L612 254 L650 226" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.6" strokeLinejoin="round" />
+            {/* Short link */}
+            <rect x="250" y="322" width="300" height="40" rx="20" fill="var(--background-secondary)" stroke="currentColor" strokeWidth="1" strokeOpacity="0.35" />
+            <text x="400" y="348" textAnchor="middle" fill="currentColor" fontSize="16" fontFamily="monospace" fontWeight="600" opacity="0.7">link/8VQp6L</text>
+            </g>
+        </svg>
+    );
+}
+
 const illustrationMap: Record<string, React.FC> = {
+    "worklane": WorklaneIllustration,
     "neural-parking": NeuralParkingIllustration,
     "taseven": TaskManagementIllustration,
     "housing-service-portal": HousingPortalIllustration,

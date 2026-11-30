@@ -12,6 +12,7 @@ export function Projects() {
             {projects.map((project) => (
                 <article className="project-card" key={project.slug}>
                     <div className="project-card-copy">
+                        {project.tag && <p className="eyebrow">{project.tag}</p>}
                         <h3>{project.title}</h3>
                         <p>{project.description}</p>
                         {project.tech.length > 0 && (

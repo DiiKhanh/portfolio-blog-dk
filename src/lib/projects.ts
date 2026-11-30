@@ -1,3 +1,51 @@
+export type CaseFigure = {
+  /** Light-theme image under `public/`. */
+  src: string;
+  /** Dark-theme variant, shown instead of `src` when the dark theme is active. */
+  darkSrc?: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+};
+
+export type CaseDecision = {
+  title: string;
+  decision: string;
+  rationale: string;
+  tradeOff: string;
+};
+
+export type CaseSection = {
+  heading: string;
+  paragraphs: string[];
+};
+
+export type EvidenceLink = {
+  label: string;
+  href: string;
+  note?: string;
+};
+
+/**
+ * Optional evidence-led case study. Projects without it keep the overview and
+ * contribution layout.
+ */
+export type CaseStudy = {
+  problem: string;
+  constraints?: string[];
+  decisions?: CaseDecision[];
+  architecture?: CaseFigure;
+  ui?: CaseFigure[];
+  /** Narrative sections placed after the product UI, such as a second service. */
+  sections?: CaseSection[];
+  outcome?: {
+    validated: string[];
+    limits?: string[];
+  };
+  evidenceLinks?: EvidenceLink[];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -12,9 +60,163 @@ export type Project = {
   github?: string;
   demo?: string;
   span?: string;
+  caseStudy?: CaseStudy;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "worklane",
+    title: "Worklane",
+    tag: "Personal project • Self-hosted",
+    context: "Solo side project, Aug–Nov 2026",
+    role: "Owner: designed, reviewed and operated the system",
+    description:
+      "Tenant-scoped OTP platform with a Template Studio and a short-link service, self-hosted on a single k3s node.",
+    longDescription:
+      "Worklane is a small verification service in the spirit of Twilio Verify. A tenant's app calls one API to send an email passcode and another to verify it, while delivery, rate limits, message templates and request history stay in the platform. It runs as five Go services behind a Traefik gateway, with Kafka (Redpanda) between the API and its delivery workers, Redis for short-lived state and MySQL for durable records. A Next.js dashboard covers the operator side: an overview, request history, delivery logs, a Template Studio for versioned email templates, and a Links page for the second service, a tenant-scoped short-link service.",
+    highlights: [
+      "Designed the service boundaries, event contracts, data model and the k3s deployment, and approved the specs and decision records the work followed",
+      "Implementation was done with AI coding agents under my review: I scoped the changes and reviewed them before they merged, with CI as the gate",
+      "Operated production myself: rollouts with pinned images, the Cloudflare Tunnel and gateway setup, alerting, and the dated verification runs listed below",
+    ],
+    tech: ["Go", "Kafka (Redpanda)", "Redis", "MySQL", "Next.js", "k3s", "Traefik"],
+    image: "/og-image.png",
+    github: "https://github.com/DiiKhanh/worklane",
+    caseStudy: {
+      problem:
+        "Apps that sign people in by email need the same plumbing: generate a code, deliver it, accept it once, and stop guessing and resend abuse. I wanted that as a multi-tenant API, where an app sends one request and gets a request ID back, and the platform owns delivery, limits, templates and history.",
+      constraints: [
+        "One person designing, reviewing and operating everything",
+        "A single self-hosted node: a k3s VM on a personal laptop, reachable only through a Cloudflare Tunnel",
+        "Free-tier email delivery through Resend, with real SMS left out of scope",
+        "Every API key, OTP request and short link scoped to one tenant",
+      ],
+      decisions: [
+        {
+          title: "Accept the request, deliver it asynchronously",
+          decision:
+            "The API stores a salted hash of the code in Redis with a TTL, writes an audit row, publishes otp.requested to Kafka and returns 202 with a request ID. A separate dispatcher renders the active template, sends the email and records the outcome.",
+          rationale:
+            "A slow or failing email provider never holds an API request open. The API and the dispatcher deploy separately and share only the event contract and the database schema.",
+          tradeOff:
+            "Callers learn the delivery result later, from request history, not from the send response. A provider failure is terminal: it is logged, the request is marked failed and the event goes to a dead-letter topic that nothing replays yet. Infrastructure errors are redelivered, so delivery is at least once.",
+        },
+        {
+          title: "Keep a code's limits fixed under concurrent guesses",
+          decision:
+            "Verification reserves an attempt in Redis before comparing the code. A Lua script counts the attempt with SET … KEEPTTL, so the code keeps the expiry it was issued with, and requests beyond the cap are rejected without a comparison.",
+          rationale:
+            "An earlier version re-saved the record with a fresh TTL on every wrong guess, which restarted the code's lifetime, and two concurrent guesses could both pass the attempt check before either was counted.",
+          tradeOff:
+            "Every comparison spends an attempt, including a correct code on the last allowed try, and verification now relies on a Redis script instead of plain reads and writes.",
+        },
+      ],
+      architecture: {
+        src: "/projects/worklane/architecture-light.svg",
+        darkSrc: "/projects/worklane/architecture-dark.svg",
+        width: 1336,
+        height: 730,
+        alt: "Worklane architecture. Tenant apps, the dashboard on Vercel and link visitors reach Traefik on a single k3s node through a Cloudflare Tunnel. Traefik routes to otp-api, auth-svc and link-svc; otp-api and link-svc check API keys with auth-svc. otp-api publishes otp.requested to Redpanda, and otp-dispatcher consumes it and sends email through Resend. link-svc publishes link.clicked, which link-dispatcher stores. Redis holds codes and limits, one MySQL holds the identity and OTP databases, and a separate MySQL holds links. SMS is shown as deferred.",
+        caption:
+          "Current OTP and Link topology in production, drawn from the repository's architecture notes and k3s manifests. Dashed lines are asynchronous events.",
+      },
+      ui: [
+        {
+          src: "/projects/worklane/overview-light.png",
+          darkSrc: "/projects/worklane/overview-dark.png",
+          width: 1440,
+          height: 900,
+          alt: "Worklane dashboard Overview with sent, verify rate, failed and p50 latency cards, a 24-hour volume chart, a requested-delivered-verified funnel and recent activity.",
+          caption: "Overview: rolling 24-hour stats, the delivery funnel and recent requests. Local demo stack, synthetic data.",
+        },
+        {
+          src: "/projects/worklane/requests-light.png",
+          darkSrc: "/projects/worklane/requests-dark.png",
+          width: 1440,
+          height: 900,
+          alt: "OTP requests table with state filters, masked recipients, channel, state badges and creation times.",
+          caption: "OTP requests: every code issued for the tenant, with recipients masked at rest. Local demo stack, synthetic data.",
+        },
+        {
+          src: "/projects/worklane/template-studio-light.png",
+          darkSrc: "/projects/worklane/template-studio-dark.png",
+          width: 1440,
+          height: 900,
+          alt: "Template Studio editor for the email template, with subject and body fields, a rendered preview and version history.",
+          caption: "Template Studio: edit a version, preview it through the delivery renderer, and publish or roll back. Local demo stack, synthetic data.",
+        },
+        {
+          src: "/projects/worklane/links-light.png",
+          darkSrc: "/projects/worklane/links-dark.png",
+          width: 1440,
+          height: 900,
+          alt: "Link detail with total clicks, a 14-day clicks chart and recent visits showing referrer and device.",
+          caption: "Links: a short link's recorded clicks over 14 UTC days and its recent visits. Local demo stack, synthetic data.",
+        },
+      ],
+      sections: [
+        {
+          heading: "Second service: Link",
+          paragraphs: [
+            "Link reuses the same login, API keys, gateway and dashboard. A tenant creates a short link, copies it and can disable it permanently, and a public visitor's GET is answered with a redirect. Each link's detail shows recorded clicks over the last 14 days and recent visits, which keep only the time, the referring origin and a device category.",
+            "The main decision is recorded in ADR 0001: redirects never wait for analytics. The redirect handler puts a click event on a bounded in-process queue and answers straight away, and a separate dispatcher stores clicks from Kafka. The cost is that click totals are approximate. Events can be lost when the queue overflows or the broker is down, and counted twice on redelivery. Exact counting would need its own design.",
+            "The isolated-stack verification tested that choice. With the broker stopped, 641 redirect requests over eight seconds all returned 302 to the right destination, while the dropped-event counters rose.",
+            "Rate limiting taught a deployment lesson. Locally, the gateway limits redirects per connecting IP. In production every request reaches Traefik from the tunnel connector on the same host, so that key would put every visitor in one bucket. The production route keys the limit on the CF-Connecting-IP header instead, which is only trustworthy while the tunnel stays the sole way in.",
+          ],
+        },
+      ],
+      outcome: {
+        validated: [
+          "Production, 2026-11-15: a real email passcode was received and accepted once, and reuse, a wrong code and expiry were rejected, on one operator test tenant",
+          "Production, 2026-11-15: a Template Studio edit was published, received by email and then rolled back to the original version",
+          "CI on every pull request: backend build, vet and tests, dashboard typecheck, lint, tests and build, and a full-stack email test against MailHog",
+          "Integration test: twelve concurrent wrong guesses against a real Redis, with a cap of three, produce exactly three comparisons",
+          "Link: deployed to production and smoke-tested on 2026-11-28",
+        ],
+        limits: [
+          "It has no real users. All production checks used one test tenant and my own mailbox, so the dashboard numbers from those runs describe test traffic only.",
+          "Real SMS is deferred. A Twilio adapter exists and has only run against Twilio test credentials.",
+          "Backups and restore are deferred and have not been verified.",
+          "The host does not run continuously, so the public API and short links are often offline. There is no live demo for that reason.",
+          "Link is deployed and smoke-tested but not in real use yet.",
+        ],
+      },
+      evidenceLinks: [
+        {
+          label: "Source code",
+          href: "https://github.com/DiiKhanh/worklane",
+          note: "Public repository with the services, dashboard, migrations and deploy manifests",
+        },
+        {
+          label: "Email OTP milestone readiness",
+          href: "https://github.com/DiiKhanh/worklane/blob/cdc41c75ba44444d816459f260abe2926eedc3e4/docs/roadmap/2026-11-15-issue-10-milestone-readiness.md",
+          note: "Dated production evidence register and the deferred checks",
+        },
+        {
+          label: "ADR 0001: redirects over complete click accounting",
+          href: "https://github.com/DiiKhanh/worklane/blob/cdc41c75ba44444d816459f260abe2926eedc3e4/docs/adr/0001-link-redirects-and-best-effort-analytics.md",
+        },
+        {
+          label: "Link Service MVP verification",
+          href: "https://github.com/DiiKhanh/worklane/blob/cdc41c75ba44444d816459f260abe2926eedc3e4/docs/verification/link-service-mvp.md",
+          note: "Isolated-stack checks, including the broker outage",
+        },
+        {
+          label: "Fixed code expiry across wrong guesses (#21)",
+          href: "https://github.com/DiiKhanh/worklane/commit/9e56f5105107600517383888364e59d0cc97bffd",
+        },
+        {
+          label: "Attempt reservation before comparing codes (#24)",
+          href: "https://github.com/DiiKhanh/worklane/commit/cdc41c75ba44444d816459f260abe2926eedc3e4",
+          note: "Includes the concurrent-guess integration test",
+        },
+        {
+          label: "Architecture notes",
+          href: "https://github.com/DiiKhanh/worklane/blob/cdc41c75ba44444d816459f260abe2926eedc3e4/docs/architecture.md",
+        },
+      ],
+    },
+  },
   {
     slug: "neural-parking",
     title: "Neural Parking",
