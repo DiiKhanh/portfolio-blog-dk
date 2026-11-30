@@ -28,7 +28,7 @@ Use rules to separate sections and list rows. Reserve tinted surfaces for code, 
 ## Route patterns
 
 - **Home.** Keep the intro open. Follow it with selected work, then About, Skills, Experience, and Contact. Project cards show up to three technologies. The CV is available under About. Contact is the destination for the second hero action.
-- **Work.** Start with the project title and summary, then show a bounded illustration. Place the overview and contributions alongside a compact details rail on wide screens. Stack details after the narrative on phones. Omit metadata groups and contributions when their data is absent.
+- **Work.** Start with the project title and summary, followed by role and context facts. Keep the project illustration compact, then place the overview and contributions alongside a compact technologies rail on wide screens. Stack the rail after the narrative on phones. Close with a link to Services and retain the Back to work link. Omit metadata groups and contributions when their data is absent.
 - **Services.** Open with who the work is for and an email action. Follow with offer cards that link related case studies, a numbered process, and a closing email action. Offers carry no prices, testimonials, or availability promises.
 - **Writing.** Feature the latest post on the unfiltered listing. Group the remaining posts by year. The tag filter uses buttons on desktop and a native select on phones. Place the article outline or course navigation in a left rail on wide screens and in a disclosure between the header and prose on phones. Keep code scrolling within the code block. Course lessons with no published article appear as text.
 

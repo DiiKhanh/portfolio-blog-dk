@@ -317,7 +317,7 @@ body:has(#contact:target) .nav-contact {
 .inline-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0.7rem;
+  gap: 0.4rem 1.15rem;
   margin-top: 0.55rem;
   color: var(--foreground-muted);
   font: 500 0.79rem/1.5 var(--font-mono);
@@ -326,9 +326,8 @@ body:has(#contact:target) .nav-contact {
 .inline-list li {
   min-width: 0;
   max-width: 100%;
+  padding: 0.08rem 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 0.2rem;
 }
 
-.inline-list li:not(:last-child) {
-  border-inline-end: 1px solid var(--border);
-  padding-inline-end: 0.65rem;
-}

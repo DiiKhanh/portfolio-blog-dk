@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       type: "article",
       images: [
         {
-          url: project.image,
+          url: "/og-image.png",
           width: 1200,
           height: 630,
           alt: project.title,
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       card: "summary_large_image",
       title: project.title,
       description: project.description,
-      images: [project.image],
+      images: ["/og-image.png"],
     },
     alternates: {
       canonical: projectUrl,
@@ -81,6 +81,22 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <p className="eyebrow">{project.tag || "Case study"}</p>
           <h1 className="display-heading case-title">{project.title}</h1>
           <p className="lede">{project.description}</p>
+          {(project.role || project.context) && (
+            <dl className="case-header-facts" aria-label="Project ownership and context">
+              {project.role && (
+                <div>
+                  <dt className="eyebrow">Role</dt>
+                  <dd>{project.role}</dd>
+                </div>
+              )}
+              {project.context && (
+                <div>
+                  <dt className="eyebrow">Context</dt>
+                  <dd>{project.context}</dd>
+                </div>
+              )}
+            </dl>
+          )}
           {(project.demo || project.github) && (
             <div className="action-row mt-3">
               {project.demo && (
@@ -97,7 +113,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           )}
         </header>
 
-        <ProjectIllustration slug={project.slug} />
+        <div className="case-illustration">
+          <ProjectIllustration slug={project.slug} />
+        </div>
 
         <div className={hasDetails ? "case-body case-body-with-details" : "case-body"}>
           <div className="reading-measure">
@@ -116,18 +134,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           {hasDetails && (
             <aside className="case-details" aria-label="Project details">
               <dl>
-                {project.role && (
-                  <div>
-                    <dt className="eyebrow">Role</dt>
-                    <dd>{project.role}</dd>
-                  </div>
-                )}
-                {project.context && (
-                  <div>
-                    <dt className="eyebrow">Context</dt>
-                    <dd>{project.context}</dd>
-                  </div>
-                )}
                 {project.tech.length > 0 && (
                   <div>
                     <dt className="eyebrow">Technologies</dt>
@@ -143,6 +149,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           )}
         </div>
       </article>
+      <div className="case-closing">
+        <Link href="/services" className="text-action">See services</Link>
+      </div>
     </main>
   );
 }
