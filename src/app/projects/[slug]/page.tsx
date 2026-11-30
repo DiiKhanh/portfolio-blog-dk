@@ -134,18 +134,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           {hasDetails && (
             <aside className="case-details" aria-label="Project details">
               <dl>
-                {project.role && (
-                  <div>
-                    <dt className="eyebrow">Role</dt>
-                    <dd>{project.role}</dd>
-                  </div>
-                )}
-                {project.context && (
-                  <div>
-                    <dt className="eyebrow">Context</dt>
-                    <dd>{project.context}</dd>
-                  </div>
-                )}
                 {project.tech.length > 0 && (
                   <div>
                     <dt className="eyebrow">Technologies</dt>
