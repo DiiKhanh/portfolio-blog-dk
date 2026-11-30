@@ -77,18 +77,14 @@
 }
 
 .case-page .project-art {
-  min-height: 5rem;
+  min-height: 0;
+  height: 6rem;
   border: 1px solid var(--border);
   border-radius: 0.35rem;
 }
 
 .case-page .project-art svg {
-  width: min(55%, 12rem);
-}
-
-.case-illustration {
-  max-height: 5rem;
-  overflow: hidden;
+  width: min(40%, 10rem);
 }
 
 .case-closing {
@@ -144,9 +140,8 @@
 
   .project-card .project-art { min-height: 7.2rem; }
   .project-card .project-art svg { width: min(85%, 15rem); }
-  .case-page .project-art { min-height: 3.5rem; }
-  .case-page .project-art svg { width: min(50%, 8rem); }
-  .case-illustration { max-height: 3.5rem; }
+  .case-page .project-art { height: 5rem; }
+  .case-page .project-art svg { width: min(36%, 7rem); }
   .case-page { padding-block: 1.35rem 1.5rem; }
   .case-title { font-size: clamp(1.9rem, 8.8vw, 2.85rem); }
   .case-body { gap: 1.2rem; margin-top: 1.25rem; }
