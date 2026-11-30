@@ -1,16 +1,8 @@
-.home-columns, .contact-layout {
+.home-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
   gap: 1rem 2rem;
   align-items: start;
-}
-
-.about-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
 }
 
 .skill-groups {
@@ -25,43 +17,6 @@
   border-top: 1px solid var(--border);
 }
 
-.contact-layout {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.contact-form {
-  display: grid;
-  gap: 1rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
-  background: var(--background-secondary);
-  border-radius: 0.3rem;
-}
-
-.contact-form label {
-  display: block;
-  margin-bottom: 0.35rem;
-  font-weight: 650;
-}
-
-.contact-form :is(input, textarea) {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--foreground-muted);
-  border-radius: 0.3rem;
-  background: var(--background);
-  font-size: 1rem;
-}
-
-.contact-form textarea {
-  resize: vertical;
-}
-
-.contact-form ::placeholder {
-  color: var(--foreground-muted);
-  opacity: 1;
-}
-
 .home-footer {
   display: flex;
   flex-wrap: wrap;
@@ -72,5 +27,5 @@
 }
 
 @media (max-width: 42rem) {
-  .home-columns, .skill-groups, .contact-layout { grid-template-columns: minmax(0, 1fr); }
+  .home-columns, .skill-groups { grid-template-columns: minmax(0, 1fr); }
 }

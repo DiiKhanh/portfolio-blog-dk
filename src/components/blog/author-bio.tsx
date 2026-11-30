@@ -16,7 +16,6 @@ export function AuthorBio() {
                     About me <ArrowRight size={16} className="action-arrow" aria-hidden="true" />
                 </Link>
                 <a className="text-action" href={GITHUB_PROFILE_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a className="text-action" href="https://x.com/khanhpham" target="_blank" rel="noopener noreferrer">X / Twitter</a>
             </div>
         </aside>
     );
