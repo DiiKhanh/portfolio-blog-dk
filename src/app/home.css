@@ -26,6 +26,15 @@
   padding-bottom: 3.75rem;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+}
+
 @media (max-width: 42rem) {
   .home-columns, .skill-groups { grid-template-columns: minmax(0, 1fr); }
+  /* Copyright, section links and profile links each get their own left-aligned row on phones. */
+  .home-footer { flex-direction: column; align-items: flex-start; }
+  .footer-links { flex-direction: column; gap: 0; }
 }
