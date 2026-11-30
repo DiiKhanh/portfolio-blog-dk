@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       type: "article",
       images: [
         {
-          url: project.image,
+          url: "/og-image.png",
           width: 1200,
           height: 630,
           alt: project.title,
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       card: "summary_large_image",
       title: project.title,
       description: project.description,
-      images: [project.image],
+      images: ["/og-image.png"],
     },
     alternates: {
       canonical: projectUrl,
