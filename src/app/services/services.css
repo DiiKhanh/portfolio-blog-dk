@@ -55,8 +55,17 @@
   border-top: 1px solid var(--border);
 }
 
+/* Block flow keeps the arrow right after the last word when a long title wraps. */
 .offer-proof .text-action {
-  text-align: start;
+  display: block;
+  padding-block: 0.6rem;
+  line-height: 1.5rem;
+}
+
+.offer-proof .action-arrow {
+  display: inline;
+  margin-inline-start: 0.4rem;
+  vertical-align: -0.2em;
 }
 
 .process-list li {
