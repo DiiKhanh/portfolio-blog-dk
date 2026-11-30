@@ -81,6 +81,22 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <p className="eyebrow">{project.tag || "Case study"}</p>
           <h1 className="display-heading case-title">{project.title}</h1>
           <p className="lede">{project.description}</p>
+          {(project.role || project.context) && (
+            <dl className="case-header-facts" aria-label="Project ownership and context">
+              {project.role && (
+                <div>
+                  <dt className="eyebrow">Role</dt>
+                  <dd>{project.role}</dd>
+                </div>
+              )}
+              {project.context && (
+                <div>
+                  <dt className="eyebrow">Context</dt>
+                  <dd>{project.context}</dd>
+                </div>
+              )}
+            </dl>
+          )}
           {(project.demo || project.github) && (
             <div className="action-row mt-3">
               {project.demo && (
@@ -97,7 +113,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           )}
         </header>
 
-        <ProjectIllustration slug={project.slug} />
+        <div className="case-illustration">
+          <ProjectIllustration slug={project.slug} />
+        </div>
 
         <div className={hasDetails ? "case-body case-body-with-details" : "case-body"}>
           <div className="reading-measure">
