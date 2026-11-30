@@ -24,14 +24,14 @@ export const projects: Project[] = [
     description:
       "Smart parking management system that uses license-plate recognition and sensors to keep track of free slots in real time.",
     longDescription:
-      "Neural Parking replaces manual, error-prone parking checks with a computer-vision-driven system. Cameras capture license plates at the gate, YOLOv8 detects and recognizes them, and a Python FastAPI backend coordinates slot availability, billing logic and audit trails. Operators use a React Native app to see real-time capacity, resolve incidents and search vehicle history, while infrastructure is packaged with Docker and routed via Nginx for reproducible deployments.",
+      "Neural Parking replaces manual, error-prone parking checks with a computer-vision-driven system. Cameras capture license plates at the gate, YOLOv8 detects and recognizes them, and a Python Flask backend coordinates slot availability, billing logic and audit trails. Operators use a React Native app to see real-time capacity, resolve incidents and search vehicle history, while infrastructure is packaged with Docker and routed via Nginx for reproducible deployments.",
     highlights: [
-      "Designed Python FastAPI endpoints to orchestrate license-plate recognition, slot status and billing rules",
+      "Designed Python Flask APIs to orchestrate license-plate recognition, slot status and billing rules",
       "Built operator-facing React Native app for live capacity view and incident resolution",
       "Implemented YOLOv8 inference pipeline via Flask service and integrated with main backend",
       "Containerized services with Docker and configured Nginx for routing and static assets",
     ],
-    tech: ["FastAPI", "React Native", "Flask", "YOLOv8", "Docker", "Nginx"],
+    tech: ["React Native", "Flask", "YOLOv8", "Docker", "Nginx"],
     image: "/og-image.png",
     github: "",
     demo: "",
