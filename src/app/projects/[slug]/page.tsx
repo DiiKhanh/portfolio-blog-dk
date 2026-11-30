@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
+import { CaseStudyBody } from "@/components/ui/case-study";
 import { ProjectIllustration } from "@/components/ui/project-illustration";
 import { getProjectBySlug, projects } from "@/lib/projects";
 import "../project.css";
@@ -113,41 +114,52 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           )}
         </header>
 
-        <div className="case-illustration">
-          <ProjectIllustration slug={project.slug} />
-        </div>
+        {project.caseStudy ? (
+          <CaseStudyBody
+            caseStudy={project.caseStudy}
+            overview={project.longDescription}
+            highlights={project.highlights}
+            tech={project.tech}
+          />
+        ) : (
+          <>
+            <div className="case-illustration">
+              <ProjectIllustration slug={project.slug} />
+            </div>
 
-        <div className={hasDetails ? "case-body case-body-with-details" : "case-body"}>
-          <div className="reading-measure">
-            <h2>Project overview</h2>
-            <p className="mt-2">{project.longDescription}</p>
-            {project.highlights.length > 0 && (
-              <>
-                <h2 className="mt-6">What I contributed</h2>
-                <ul className="mt-2 list-disc ps-5 space-y-1.5">
-                  {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-                </ul>
-              </>
-            )}
-          </div>
-
-          {hasDetails && (
-            <aside className="case-details" aria-label="Project details">
-              <dl>
-                {project.tech.length > 0 && (
-                  <div>
-                    <dt className="eyebrow">Technologies</dt>
-                    <dd>
-                      <ul className="inline-list" role="list">
-                        {project.tech.map((tech) => <li key={tech}>{tech}</li>)}
-                      </ul>
-                    </dd>
-                  </div>
+            <div className={hasDetails ? "case-body case-body-with-details" : "case-body"}>
+              <div className="reading-measure">
+                <h2>Project overview</h2>
+                <p className="mt-2">{project.longDescription}</p>
+                {project.highlights.length > 0 && (
+                  <>
+                    <h2 className="mt-6">What I contributed</h2>
+                    <ul className="mt-2 list-disc ps-5 space-y-1.5">
+                      {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                    </ul>
+                  </>
                 )}
-              </dl>
-            </aside>
-          )}
-        </div>
+              </div>
+
+              {hasDetails && (
+                <aside className="case-details" aria-label="Project details">
+                  <dl>
+                    {project.tech.length > 0 && (
+                      <div>
+                        <dt className="eyebrow">Technologies</dt>
+                        <dd>
+                          <ul className="inline-list" role="list">
+                            {project.tech.map((tech) => <li key={tech}>{tech}</li>)}
+                          </ul>
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                </aside>
+              )}
+            </div>
+          </>
+        )}
       </article>
       <div className="case-closing">
         <Link href="/services" className="text-action">See services</Link>

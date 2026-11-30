@@ -23,6 +23,14 @@
   color: var(--foreground-muted);
 }
 
+.project-card .eyebrow {
+  margin-top: 0;
+}
+
+.project-card .eyebrow + h3 {
+  margin-top: 0.35rem;
+}
+
 .project-art {
   display: grid;
   place-items: center;
@@ -105,7 +113,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.43fr);
 }
 
-.case-body h2 {
+.case-body h2, .case-section h2 {
   font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -129,6 +137,124 @@
   margin-top: 0.35rem;
 }
 
+.case-section {
+  margin-top: 2.5rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.case-subheading {
+  margin-top: 1.4rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.case-decisions {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.1rem;
+}
+
+.case-decisions h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.case-decision-facts {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--border);
+}
+
+.case-decision-facts dd {
+  margin-top: 0.1rem;
+}
+
+.case-figure {
+  margin-top: 1.1rem;
+}
+
+.case-figure-frame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: var(--art);
+}
+
+.case-figure-frame a {
+  display: block;
+}
+
+.case-figure-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Figures with a dark variant swap with the site theme class, not the OS preference. */
+.case-figure-frame .case-figure-dark,
+.dark .case-figure-frame .case-figure-light {
+  display: none;
+}
+
+.dark .case-figure-frame .case-figure-dark {
+  display: block;
+}
+
+.case-figure figcaption {
+  max-width: var(--measure);
+  margin-top: 0.6rem;
+  color: var(--foreground-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.case-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.25rem;
+  margin-top: 1.1rem;
+}
+
+.case-gallery .case-figure {
+  margin-top: 0;
+}
+
+.case-evidence {
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.case-evidence li {
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.case-evidence li:last-child {
+  border-bottom: 0;
+}
+
+.case-evidence a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 650;
+}
+
+.case-evidence a svg {
+  flex: none;
+}
+
+.case-evidence p {
+  margin-top: 0.15rem;
+  color: var(--foreground-muted);
+  font-size: 0.9375rem;
+}
+
 @media (max-width: 42rem) {
   .project-card, .case-body-with-details { grid-template-columns: minmax(0, 1fr); }
   .project-card-copy { padding: 1rem; }
@@ -148,6 +274,11 @@
   .case-header { padding-bottom: 1rem; }
   .case-header-facts { gap: 0.65rem 1rem; margin-top: 0.75rem; }
   .case-closing { margin-top: 1.5rem; }
+  .case-section { margin-top: 1.75rem; padding-top: 1.2rem; }
+  .case-gallery { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  /* The architecture figure keeps a legible scale and scrolls inside its frame. */
+  .case-figure-wide .case-figure-frame { overflow-x: auto; }
+  .case-figure-wide .case-figure-frame img { min-width: 44rem; }
   .case-details {
     border-inline-start: 0;
     border-top: 1px solid var(--border);
