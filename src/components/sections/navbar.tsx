@@ -8,6 +8,8 @@ export function Navbar() {
     const pathname = usePathname();
     const inProject = pathname.startsWith("/projects/");
     const inBlog = pathname === "/blog" || pathname.startsWith("/blog/");
+    // Client-side routing does not update :target, which marks the current section, so home uses native anchors.
+    const SectionLink = pathname === "/" ? "a" : Link;
 
     return (
         <header className="masthead">
@@ -17,10 +19,10 @@ export function Navbar() {
                     Khanh Pham
                 </Link>
                 <nav className="masthead-links" aria-label="Main navigation">
-                    <Link href="/#projects" className="nav-work" aria-current={inProject ? "true" : undefined}>Work</Link>
+                    <SectionLink href="/#projects" className="nav-work" aria-current={inProject ? "true" : undefined}>Work</SectionLink>
                     <Link href="/blog" aria-current={inBlog ? (pathname === "/blog" ? "page" : "true") : undefined}>Writing</Link>
                     <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined}>Services</Link>
-                    <Link href="/#contact" className="nav-contact">Contact</Link>
+                    <SectionLink href="/#contact" className="nav-contact">Contact</SectionLink>
                 </nav>
                 <ThemeToggle />
             </div>
