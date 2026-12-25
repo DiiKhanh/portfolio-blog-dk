@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import type { CaseFigure, CaseStudy } from "@/lib/projects";
@@ -17,7 +18,10 @@ function ThemedFigure({ figure, className, sizes }: ThemedFigureProps) {
         : [{ src: figure.src, theme: "" }];
 
     return (
-        <figure className={className ? `case-figure ${className}` : "case-figure"}>
+        <figure
+            className={className ? `case-figure ${className}` : "case-figure"}
+            style={{ "--figure-width": `${figure.width}px` } as CSSProperties}
+        >
             <div className="case-figure-frame">
                 {variants.map(({ src, theme }) => (
                     <a key={src} href={src} className={theme || undefined} target="_blank" rel="noopener noreferrer">
@@ -25,7 +29,12 @@ function ThemedFigure({ figure, className, sizes }: ThemedFigureProps) {
                     </a>
                 ))}
             </div>
-            <figcaption>{figure.caption}</figcaption>
+            <figcaption>
+                {figure.src.endsWith(".svg") && (
+                    <span className="eyebrow case-figure-hint">Scroll sideways to see the whole diagram</span>
+                )}
+                {figure.caption}
+            </figcaption>
         </figure>
     );
 }
