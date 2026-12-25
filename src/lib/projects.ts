@@ -19,6 +19,8 @@ export type CaseDecision = {
 export type CaseSection = {
   heading: string;
   paragraphs: string[];
+  /** Full-width figures placed after the paragraphs, such as result plots. */
+  figures?: CaseFigure[];
 };
 
 export type EvidenceLink = {
@@ -40,6 +42,8 @@ export type CaseStudy = {
   /** Narrative sections placed after the product UI, such as a second service. */
   sections?: CaseSection[];
   outcome?: {
+    /** Replaces the default heading when nothing has shipped. */
+    heading?: string;
     validated: string[];
     limits?: string[];
   };
@@ -60,6 +64,8 @@ export type Project = {
   github?: string;
   demo?: string;
   span?: string;
+  /** Another version of the same work: one sentence that ends with a link to it. */
+  companion?: { slug: string; lead: string };
   caseStudy?: CaseStudy;
 };
 
@@ -218,6 +224,134 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "neural-parking-rebuild",
+    title: "Neural Parking Rebuild",
+    tag: "Personal project • Rebuild",
+    context: "Solo project, Dec 2026",
+    role: "Owner: scoped, designed and reviewed the rebuild",
+    description:
+      "Solo rebuild of a parking gate check-in: an iPhone app that keeps confirmed movements through an outage, a gate API that records each one once, and a plate-detector experiment.",
+    longDescription:
+      "An assisted check-in system for a parking gate, which I am rebuilding on my own from our 2024 capstone. An operator captures or types a plate in a SwiftUI app on iPhone, chooses entry or exit and confirms. A FastAPI service backed by PostgreSQL owns parking sessions and occupancy. Apple Vision suggests the plate from the on-screen guide, and a separate lab trains a small plate detector on synthetic scenes.",
+    highlights: [
+      "Scoped the rebuild and built it in slices, each merged as its own pull request: gate API, iPhone client, Vision baseline and detector lab",
+      "Compared two check-in designs as prototypes, then combined them: a viewfinder for capture, tickets for review and receipts",
+      "Implementation was done with AI coding agents under my review",
+      "Had the detector's decision rule written down before any training run, and kept the verdict it gave",
+    ],
+    tech: ["SwiftUI", "FastAPI", "PostgreSQL", "SwiftData", "Apple Vision", "PyTorch"],
+    image: "/og-image.png",
+    companion: { slug: "neural-parking", lead: "The 2024 team capstone this started from is described on its own page:" },
+    caseStudy: {
+      problem:
+        "A gate has to record each vehicle once, even when the connection drops between the operator's tap and the server's reply. The operator also has to keep working while the server is unreachable. And a plate read by a camera can be wrong, so a reading alone should never open or close a parking session.",
+      constraints: [
+        "One person on the whole rebuild",
+        "Synthetic data only: no real vehicles or plates, and the drawn plates used for recognition carry province code 00, which is not issued",
+        "No model training on my own machine: the detector trains on a rented Colab T4 under a compute-unit limit",
+      ],
+      decisions: [
+        {
+          title: "Make every gate command safe to send again",
+          decision:
+            "Each confirmed movement gets a UUID, sent as its Idempotency-Key. In one transaction the API locks the lot row, looks for a stored result under that key and, if there is none, applies the open-session and capacity rules and stores the outcome. A repeat returns the first outcome, accepted or rejected, and the same key with a different payload is refused.",
+          rationale:
+            "After a lost reply the phone cannot know whether the vehicle was recorded. With one stored result per key it can simply ask again. The lot lock also settles two writers racing for the last space.",
+          tradeOff:
+            "Commands for one lot are processed one at a time. A rejection is stored too, so an entry refused because the lot was full stays refused on replay after a space frees up, and the operator has to confirm a new command. Nothing prunes the stored results yet.",
+        },
+        {
+          title: "Save first, then replay in order",
+          decision:
+            "A confirmed movement is written to SwiftData with its plate, action, UUID, destination and queue position before any request starts. The app sends the oldest pending command and holds the rest behind it until the API accepts or rejects it. A timeout, cut-off reply or server error keeps it pending under the same UUID, and the app retries while it is open and when it returns to the foreground.",
+          rationale:
+            "An exit confirmed after an entry has to arrive after it, and saving before sending means a relaunch does not lose what the operator confirmed.",
+          tradeOff:
+            "One command that cannot get through holds up every command behind it. Nothing is replayed while the app is closed. Offline, the lot map shows the last occupancy the server confirmed, marked as stale, not a local estimate.",
+        },
+        {
+          title: "Suggest the plate, let the operator confirm it",
+          decision:
+            "Apple Vision reads only the guide region of a still and fills the plate editor. Look-alike characters, disagreeing candidates and low confidence are flagged and never replaced. Nothing is sent until the operator has reviewed the ticket and confirmed it.",
+          rationale:
+            "A wrong plate would open or close a session for the wrong vehicle, and a silent correction would hide that the reading was doubtful.",
+          tradeOff:
+            "Every vehicle costs a review and a confirmation, even when the reading is right. The server records each movement as manual, so it cannot tell a suggested plate from a typed one. Only the app's local run log keeps that.",
+        },
+      ],
+      architecture: {
+        src: "/projects/neural-parking-rebuild/architecture-light.svg",
+        darkSrc: "/projects/neural-parking-rebuild/architecture-dark.svg",
+        width: 960,
+        height: 536,
+        alt: "Neural Parking rebuild architecture. In the iPhone app, a camera still cropped to the on-screen guide goes to Apple Vision, which suggests a plate; the operator confirms it and the command is saved in a SwiftData queue. The queue sends it with an Idempotency-Key to a FastAPI gate API on a Mac on the local network, backed by PostgreSQL, and receives an event ID or rejection and the lot state. A separate detector lab that is not in the app generates synthetic scenes, trains on a Colab T4 and scores held-out scenes against the fixed guide.",
+        caption: "Drawn from the app and API code. The detector lab is not connected to the app.",
+      },
+      ui: [
+        {
+          src: "/projects/neural-parking-rebuild/suggestion-light.png",
+          darkSrc: "/projects/neural-parking-rebuild/suggestion-dark.png",
+          width: 1206,
+          height: 2622,
+          alt: "Plate check-in screen while offline. A drawn plate sits in the camera guide, the suggested plate 00001234 is in the editor, and a warning asks to check character 3, read as 0, which looks like O or D.",
+          caption: "A suggestion with a doubtful character flagged for the operator. iOS simulator, synthetic plate.",
+        },
+        {
+          src: "/projects/neural-parking-rebuild/queued-light.png",
+          darkSrc: "/projects/neural-parking-rebuild/queued-dark.png",
+          width: 1206,
+          height: 2622,
+          alt: "Gate screen after a relaunch, with the entry for TEST249 under Pending actions, a lot map showing 23 spaces free marked Stale occupancy with its last confirmed time, and the committed entry for TEST248 in Gate history.",
+          caption: "After a relaunch during an outage: the queued entry is still there and occupancy is marked stale. iOS simulator, synthetic plates.",
+        },
+        {
+          src: "/projects/neural-parking-rebuild/replayed-light.png",
+          darkSrc: "/projects/neural-parking-rebuild/replayed-dark.png",
+          width: 1206,
+          height: 2622,
+          alt: "Gate receipt for the entry of TEST249, marked Committed, with the event ID returned by the API and an Online status.",
+          caption: "Once the API is back, the same command is acknowledged with its event ID. iOS simulator, synthetic plate.",
+        },
+      ],
+      sections: [
+        {
+          heading: "Detector experiment",
+          paragraphs: [
+            "The app locates a plate only through a fixed guide that the operator aims. This experiment asked whether a small detector, trained from scratch on generated scenes, finds the plate's position better than that guide. It has 638,261 parameters and was trained for 60 epochs on a Colab T4, then scored once on 900 plates and 300 images without a plate, on four surfaces that training and tuning never used.",
+            "The decision rule was fixed before any training run. The detector had to find more plates than the guide on each of three plate layouts, and more than the best single fixed box over all plates. It also had to keep about as many plates whole as the guide, and keep the 95% upper bound of its false-positive rate at 5% or less, which allows up to 7 of 300.",
+            "On the held-out scenes it found 875 of 900 plates at an overlap (IoU) of 0.5 or more, against 263 for the guide and 535 for the best fixed box. By layout that is 286, 295 and 294 of 300 for long car, short car and motorcycle plates, against the guide's 15, 160 and 88. The guide is loose by design and still kept 724 plates whole, against 896 for the detector. But the detector also returned a box on 19 of 300 images without a plate: 6.3%, with a 95% interval of 4.1 to 9.7. That fails the last check, so it is not shown to be better than the guide.",
+            "All 25 missed plates and 12 of the 19 false boxes are on one held-out surface, a hazard barrier with bold diagonal stripes unlike any training surface. That shows where it fails and does not change the verdict.",
+            "The detector does not read characters and is not in the app. These numbers describe the scene generator, not photographs or real plates.",
+          ],
+          figures: [
+            {
+              src: "/projects/neural-parking-rebuild/detector-failures.png",
+              width: 1536,
+              height: 564,
+              alt: "Eight held-out failures. Top row: four missed plates on a yellow and black striped barrier, three with no detector box and one with a box far larger than the plate. Bottom row: four boxes on images without a plate, around a blue panel on stripes, a vent on wire mesh and two EXIT signs.",
+              caption: "The four misses with the least overlap (top) and the first four false boxes by item number (bottom). Green is the exact box, red the detector's, white the guide.",
+            },
+          ],
+        },
+      ],
+      outcome: {
+        heading: "What is validated",
+        validated: [
+          "Gate API integration tests against PostgreSQL: a replay returns the original outcome, a changed payload under the same key conflicts, two writers racing for the last space get one acceptance and one rejection, and a failed commit rolls back every write",
+          "Simulator run with the real app, API and database: an entry confirmed offline survived a relaunch, its first reply was cut short after the database commit, and the replay under the same key returned the same event ID with one event stored",
+          "Swift unit tests cover the queue and the plate-reading rules, and run Apple Vision on drawn plates",
+          "Detector: one held-out run on 2026-12-25, with the recall, whole-plate and false-positive counts recounted from the saved predictions by a separate script",
+        ],
+        limits: [
+          "No measurement on a physical iPhone yet, so how often Apple Vision suggests the right plate is unknown. Simulator readings of drawn plates say nothing about camera accuracy.",
+          "No real plates, no live gate and no production use.",
+          "The API has no authentication and is meant for a trusted local network with synthetic data.",
+          "The detector is not shown to be better than the guide, does not read characters and is not in the app.",
+        ],
+      },
+    },
+  },
+  {
     slug: "neural-parking",
     title: "Neural Parking",
     tag: "Graduation Thesis • Computer Vision",
@@ -238,6 +372,10 @@ export const projects: Project[] = [
     github: "",
     demo: "",
     span: "span-2",
+    companion: {
+      slug: "neural-parking-rebuild",
+      lead: "This page describes the 2024 team capstone; my later solo rebuild is on its own page:",
+    },
   },
   {
     slug: "taseven",

@@ -39,6 +39,7 @@ type CaseStudyBodyProps = {
 
 export function CaseStudyBody({ caseStudy, overview, highlights, tech }: CaseStudyBodyProps) {
     const { problem, constraints, decisions, architecture, ui, sections, outcome, evidenceLinks } = caseStudy;
+    const portraitUi = ui?.every((figure) => figure.height > figure.width);
 
     return (
         <>
@@ -108,9 +109,13 @@ export function CaseStudyBody({ caseStudy, overview, highlights, tech }: CaseStu
             {ui && ui.length > 0 && (
                 <section className="case-section" aria-labelledby="case-ui">
                     <h2 id="case-ui">Product UI</h2>
-                    <div className="case-gallery">
+                    <div className={portraitUi ? "case-gallery case-gallery-portrait" : "case-gallery"}>
                         {ui.map((figure) => (
-                            <ThemedFigure key={figure.src} figure={figure} sizes="(max-width: 42rem) 100vw, 31rem" />
+                            <ThemedFigure
+                                key={figure.src}
+                                figure={figure}
+                                sizes={portraitUi ? "(max-width: 42rem) 18rem, 20rem" : "(max-width: 42rem) 100vw, 31rem"}
+                            />
                         ))}
                     </div>
                 </section>
@@ -122,6 +127,9 @@ export function CaseStudyBody({ caseStudy, overview, highlights, tech }: CaseStu
                         <h2>{section.heading}</h2>
                         {section.paragraphs.map((paragraph) => <p key={paragraph} className="mt-2">{paragraph}</p>)}
                     </div>
+                    {section.figures?.map((figure) => (
+                        <ThemedFigure key={figure.src} figure={figure} className="case-figure-wide" sizes="(max-width: 42rem) 44rem, 62rem" />
+                    ))}
                 </section>
             ))}
 
@@ -138,7 +146,9 @@ export function CaseStudyBody({ caseStudy, overview, highlights, tech }: CaseStu
                         )}
                         {outcome && (
                             <>
-                                <h2 className={highlights.length > 0 ? "mt-6" : undefined}>What shipped and was validated</h2>
+                                <h2 className={highlights.length > 0 ? "mt-6" : undefined}>
+                                    {outcome.heading ?? "What shipped and was validated"}
+                                </h2>
                                 <ul className="mt-2 list-disc ps-5 space-y-1.5">
                                     {outcome.validated.map((item) => <li key={item}>{item}</li>)}
                                 </ul>

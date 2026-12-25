@@ -80,6 +80,10 @@
   margin-top: 0.15rem;
 }
 
+.case-companion {
+  margin-top: 1rem;
+}
+
 .case-title {
   font-size: clamp(2rem, 5.95vw, 4.35rem);
 }
@@ -224,6 +228,11 @@
   margin-top: 0;
 }
 
+/* Phone screens sit side by side at a height that fits the viewport. */
+.case-gallery-portrait {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .case-evidence {
   margin-top: 0.9rem;
   border-top: 1px solid var(--border);
@@ -276,6 +285,7 @@
   .case-closing { margin-top: 1.5rem; }
   .case-section { margin-top: 1.75rem; padding-top: 1.2rem; }
   .case-gallery { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .case-gallery-portrait { grid-template-columns: minmax(0, 18rem); justify-content: center; }
   /* The architecture figure keeps a legible scale and scrolls inside its frame. */
   .case-figure-wide .case-figure-frame { overflow-x: auto; }
   .case-figure-wide .case-figure-frame img { min-width: 44rem; }
