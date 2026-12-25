@@ -228,7 +228,7 @@ export const projects: Project[] = [
     title: "Neural Parking Rebuild",
     tag: "Personal project • Rebuild",
     context: "Solo project, Dec 2026",
-    role: "Owner: scoped, designed and reviewed the rebuild",
+    role: "Owner: directed the rebuild",
     description:
       "Solo rebuild of a parking gate check-in: an iPhone app that keeps confirmed movements through an outage, a gate API that records each one once, and a plate-detector experiment.",
     longDescription:
@@ -236,7 +236,7 @@ export const projects: Project[] = [
     highlights: [
       "Scoped the rebuild and built it in slices, each merged as its own pull request: gate API, iPhone client, Vision baseline and detector lab",
       "Compared two check-in designs as prototypes, then combined them: a viewfinder for capture, tickets for review and receipts",
-      "Implementation was done with AI coding agents under my review",
+      "Implementation was done with AI coding agents under my direction",
       "Had the detector's decision rule written down before any training run, and kept the verdict it gave",
     ],
     tech: ["SwiftUI", "FastAPI", "PostgreSQL", "SwiftData", "Apple Vision", "PyTorch"],
