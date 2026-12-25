@@ -230,14 +230,14 @@ export const projects: Project[] = [
     context: "Solo project, Dec 2026",
     role: "Owner: directed the rebuild",
     description:
-      "Solo rebuild of a parking gate check-in: an iPhone app that keeps confirmed movements through an outage, a gate API that records each one once, and a plate-detector experiment.",
+      "Solo rebuild of a parking gate check-in: an iPhone app that keeps confirmed movements through an outage, a gate API that records each one once, and plate-detector experiments.",
     longDescription:
       "An assisted check-in system for a parking gate, which I am rebuilding on my own from our 2024 capstone. An operator captures or types a plate in a SwiftUI app on iPhone, chooses entry or exit and confirms. A FastAPI service backed by PostgreSQL owns parking sessions and occupancy. Apple Vision suggests the plate from the on-screen guide, and a separate lab trains a small plate detector on synthetic scenes.",
     highlights: [
       "Scoped the rebuild and built it in slices, each merged as its own pull request: gate API, iPhone client, Vision baseline and detector lab",
       "Compared two check-in designs as prototypes, then combined them: a viewfinder for capture, tickets for review and receipts",
       "Implementation was done with AI coding agents under my direction",
-      "Had the detector's decision rule written down before any training run, and kept the verdict it gave",
+      "Had the detector's decision rule written down before any training run, kept the failed verdict it gave, then ran a second experiment against the same rule",
     ],
     tech: ["SwiftUI", "FastAPI", "PostgreSQL", "SwiftData", "Apple Vision", "PyTorch"],
     image: "/og-image.png",
@@ -315,22 +315,30 @@ export const projects: Project[] = [
       ],
       sections: [
         {
-          heading: "Detector experiment",
+          heading: "Detector: first experiment",
           paragraphs: [
-            "The app locates a plate only through a fixed guide that the operator aims. This experiment asked whether a small detector, trained from scratch on generated scenes, finds the plate's position better than that guide. It has 638,261 parameters and was trained for 60 epochs on a Colab T4, then scored once on 900 plates and 300 images without a plate, on four surfaces that training and tuning never used.",
-            "The decision rule was fixed before any training run. The detector had to find more plates than the guide on each of three plate layouts, and more than the best single fixed box over all plates. It also had to keep about as many plates whole as the guide, and keep the 95% upper bound of its false-positive rate at 5% or less, which allows up to 7 of 300.",
-            "On the held-out scenes it found 875 of 900 plates at an overlap (IoU) of 0.5 or more, against 263 for the guide and 535 for the best fixed box. By layout that is 286, 295 and 294 of 300 for long car, short car and motorcycle plates, against the guide's 15, 160 and 88. The guide is loose by design and still kept 724 plates whole, against 896 for the detector. But the detector also returned a box on 19 of 300 images without a plate: 6.3%, with a 95% interval of 4.1 to 9.7. That fails the last check, so it is not shown to be better than the guide.",
+            "The app locates a plate only through a fixed guide that the operator aims. This experiment asked whether a small detector, trained from scratch on generated scenes, finds the plate's position better than that guide. The network has 638,261 parameters and was trained for 60 epochs on a Colab T4, then scored once on 900 plates and 300 images without a plate, on four surfaces that training and tuning never used.",
+            "The decision rule was fixed before any training run. To count as better, the detector had to find more plates than the guide on each of three plate layouts, and more than the best single fixed box over all plates. It also had to keep about as many plates whole as the guide, and keep the 95% upper bound of its false-positive rate at 5% or less, which allows up to 7 of 300.",
+            "On the held-out scenes it found 875 of 900 plates at an overlap (IoU) of 0.5 or more, against 263 for the guide and 535 for the best fixed box. By layout that is 286, 295 and 294 of 300 for long car, short car and motorcycle plates, against the guide's 15, 160 and 88. The guide is loose by design and still kept 724 plates whole, against 896 for the detector. But the detector also returned a box on 19 of 300 images without a plate: 6.3%, with a 95% interval of 4.1 to 9.7. That fails the last check, so this detector is not shown to be better than the guide.",
             "All 25 missed plates and 12 of the 19 false boxes are on one held-out surface, a hazard barrier with bold diagonal stripes unlike any training surface. That shows where it fails and does not change the verdict.",
-            "The detector does not read characters and is not in the app. These numbers describe the scene generator, not photographs or real plates.",
           ],
           figures: [
             {
               src: "/projects/neural-parking-rebuild/detector-failures.png",
               width: 1536,
               height: 564,
-              alt: "Eight held-out failures. Top row: four missed plates on a yellow and black striped barrier, three with no detector box and one with a box far larger than the plate. Bottom row: four boxes on images without a plate, around a blue panel on stripes, a vent on wire mesh and two EXIT signs.",
-              caption: "The four misses with the least overlap (top) and the first four false boxes by item number (bottom). Green is the exact box, red the detector's, white the guide.",
+              alt: "Eight held-out failures from the first experiment. Top row: four missed plates on a yellow and black striped barrier, three with no detector box and one with a box far larger than the plate. Bottom row: four boxes on images without a plate, around a blue panel on stripes, a vent on wire mesh and two EXIT signs.",
+              caption: "First experiment: the four misses with the least overlap (top) and the first four false boxes by item number (bottom). Green is the exact box, red the detector's, white the guide.",
             },
+          ],
+        },
+        {
+          heading: "Detector: second experiment",
+          paragraphs: [
+            "That failure is why there is a second run. The same network was trained again from scratch, with seven bold surfaces such as stripes, chevrons and checks added to the first nine and three more to those used to choose the threshold. It was scored once on four new ones: waves, graffiti, stacked tyres and bark. It found 898 of 900 plates, against 244 for the guide on these scenes, and returned 5 false boxes in 300 images without a plate, where at most 7 are allowed. It passes every check of the same rule, so on these scenes it is better than the guide.",
+            "The new surfaces do not get all the credit. Before the run, the threshold choice was also made stricter, letting through 1% of the tuning images without a plate instead of 2%, and the training set grew from 6,400 to 7,040 images. At the old 2% cut the second detector returns 7 false boxes, exactly the limit.",
+            "It still fails in places. Both missed plates have a panel touching or nearly touching them, which the box took in, and two of the false boxes are confident ones on signs with dark lettering.",
+            "The result covers synthetic scenes only, with one training seed and surfaces chosen by hand. The detector reads no characters, is not in the app, and has not seen a photograph, a real plate or a phone.",
           ],
         },
       ],
@@ -340,13 +348,13 @@ export const projects: Project[] = [
           "Gate API integration tests against PostgreSQL: a replay returns the original outcome, a changed payload under the same key conflicts, two writers racing for the last space get one acceptance and one rejection, and a failed commit rolls back every write",
           "Simulator run with the real app, API and database: an entry confirmed offline survived a relaunch, its first reply was cut short after the database commit, and the replay under the same key returned the same event ID with one event stored",
           "Swift unit tests cover the queue and the plate-reading rules, and run Apple Vision on drawn plates",
-          "Detector: one held-out run on 2026-12-25, with the recall, whole-plate and false-positive counts recounted from the saved predictions by a separate script",
+          "Detector: two experiments on 2026-12-25, each scored once on held-out scenes, with the recall, whole-plate and false-positive counts recounted from the saved predictions by a separate script",
         ],
         limits: [
           "No measurement on a physical iPhone yet, so how often Apple Vision suggests the right plate is unknown. Simulator readings of drawn plates say nothing about camera accuracy.",
           "No real plates, no live gate and no production use.",
           "The API has no authentication and is meant for a trusted local network with synthetic data.",
-          "The detector is not shown to be better than the guide, does not read characters and is not in the app.",
+          "The detector is better than the guide only in the second experiment's synthetic scenes. It reads no characters, is not in the app and has not seen a photograph, a real plate or a phone.",
         ],
       },
     },
