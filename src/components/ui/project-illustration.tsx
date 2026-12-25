@@ -34,6 +34,30 @@ function NeuralParkingIllustration() {
     );
 }
 
+function ParkingRebuildIllustration() {
+    return (
+        <svg viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            {/* Phone with the capture guide */}
+            <rect x="170" y="40" width="200" height="320" rx="30" stroke="currentColor" strokeWidth="2" strokeOpacity="0.6" />
+            <path d="M200 130 V112 H218 M322 112 H340 V130 M340 190 V208 H322 M218 208 H200 V190" stroke="currentColor" strokeWidth="2" strokeOpacity="0.8" />
+            <rect x="212" y="136" width="116" height="48" rx="6" fill="var(--background-secondary)" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.5" />
+            <text x="270" y="166" textAnchor="middle" fill="currentColor" fontSize="16" fontFamily="monospace" fontWeight="600" opacity="0.85">00A-012.34</text>
+            <rect x="200" y="300" width="140" height="30" rx="15" fill="currentColor" fillOpacity="0.2" />
+            {/* Commands replayed in order */}
+            <path d="M378 200 H442" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.5" strokeDasharray="6 5" />
+            {[92, 172, 252].map((y, i) => (
+                <g key={y}>
+                    <rect x="450" y={y} width="190" height="56" rx="10" fill="var(--background-secondary)" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.4" />
+                    <circle cx="484" cy={y + 28} r="11" fill="currentColor" fillOpacity={i === 0 ? "0.3" : "0.1"} stroke="currentColor" strokeOpacity="0.5" />
+                    <rect x="508" y={y + 18} width="96" height="6" rx="3" fill="currentColor" fillOpacity="0.45" />
+                    <rect x="508" y={y + 32} width="64" height="5" rx="2.5" fill="currentColor" fillOpacity="0.25" />
+                </g>
+            ))}
+            <path d="M478 120 L482 124 L490 116" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+    );
+}
+
 function TaskManagementIllustration() {
     return (
         <svg viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -181,6 +205,7 @@ function WorklaneIllustration() {
 const illustrationMap: Record<string, React.FC> = {
     "worklane": WorklaneIllustration,
     "neural-parking": NeuralParkingIllustration,
+    "neural-parking-rebuild": ParkingRebuildIllustration,
     "taseven": TaskManagementIllustration,
     "housing-service-portal": HousingPortalIllustration,
     "genz-skills-platform": GenZPlatformIllustration,

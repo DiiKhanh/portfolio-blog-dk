@@ -70,6 +70,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   if (!project) notFound();
 
   const hasDetails = Boolean(project.role || project.context || project.tech.length);
+  const companion = project.companion && getProjectBySlug(project.companion.slug);
 
   return (
     <main id="main-content" tabIndex={-1} className="frame case-page">
@@ -97,6 +98,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 </div>
               )}
             </dl>
+          )}
+          {project.companion && companion && (
+            <p className="case-companion reading-measure">
+              {project.companion.lead}{" "}
+              <Link href={`/projects/${companion.slug}`}>{companion.title}</Link>.
+            </p>
           )}
           {(project.demo || project.github) && (
             <div className="action-row mt-3">
