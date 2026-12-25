@@ -193,6 +193,16 @@
   display: block;
 }
 
+/* The frame clips its children, so it draws the focus outline of the figure link itself. */
+.case-figure-frame:has(a:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.case-figure-frame a:focus-visible {
+  outline: none;
+}
+
 .case-figure-frame img {
   display: block;
   width: 100%;
@@ -215,6 +225,10 @@
   color: var(--foreground-muted);
   font-size: 0.9375rem;
   line-height: 1.55;
+}
+
+.case-figure-hint {
+  display: none;
 }
 
 .case-gallery {
@@ -264,6 +278,13 @@
   font-size: 0.9375rem;
 }
 
+@media (max-width: 52rem) {
+  .case-figure-wide .case-figure-frame { overflow-x: auto; }
+  /* Drawn diagrams keep their authored text size. The hint covers widths where the cut falls in a blank gap. */
+  .case-figure-wide .case-figure-frame img[src$=".svg"] { width: var(--figure-width); max-width: none; }
+  .case-figure-wide .case-figure-hint { display: block; }
+}
+
 @media (max-width: 42rem) {
   .project-card, .case-body-with-details { grid-template-columns: minmax(0, 1fr); }
   .project-card-copy { padding: 1rem; }
@@ -286,8 +307,7 @@
   .case-section { margin-top: 1.75rem; padding-top: 1.2rem; }
   .case-gallery { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .case-gallery-portrait { grid-template-columns: minmax(0, 18rem); justify-content: center; }
-  /* The architecture figure keeps a legible scale and scrolls inside its frame. */
-  .case-figure-wide .case-figure-frame { overflow-x: auto; }
+  /* Full-width figures keep a legible scale and scroll inside their frame. */
   .case-figure-wide .case-figure-frame img { min-width: 44rem; }
   .case-details {
     border-inline-start: 0;
