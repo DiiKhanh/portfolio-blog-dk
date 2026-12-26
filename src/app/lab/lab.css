@@ -8,6 +8,24 @@
   gap: 0.5rem;
 }
 
+.lab-scenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.lab-scenes a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 650;
+}
+
+.lab .lab-scenes a:not([aria-current]) { text-decoration: none; }
+.lab .lab-scenes a:hover { text-decoration: underline; }
+
 .lab-heading { margin-bottom: 1rem; }
 .lab-heading .display-heading { font-size: clamp(2rem, 5vw, 3.25rem); }
 

@@ -7,7 +7,7 @@ import { batch, box, floor, halo, light, paint, pool, post } from "./model";
 // Each section gives depth, half-width, sill and crown. The car faces +Z.
 type Section = [number, number, number, number];
 
-function shell(parent: Group, material: Material, profile: Section[], glass = false) {
+export function shell(parent: Group, material: Material, profile: Section[], glass = false) {
   const positions: number[] = [];
   const triangles: number[] = [];
   const slices = 32;
