@@ -37,6 +37,8 @@ test("both scenes link to each other", async ({ page }) => {
   await scenes.getByRole("link", { name: "Blind spots" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Blind spots");
   await expect(scenes.getByRole("link", { name: "Blind spots" })).toHaveAttribute("aria-current", "page");
+  const lab = page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Lab" });
+  await expect(lab).toHaveCSS("text-decoration-line", "underline");
   await scenes.getByRole("link", { name: "Bay sensors" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Neural Parking");
 });
