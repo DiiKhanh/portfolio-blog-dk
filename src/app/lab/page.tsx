@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Experiment } from "./experiment";
+import { Scenes } from "./scenes";
 import "./lab.css";
 
 const URL = "https://portfolio-blog-dk.vercel.app/lab";
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function Lab() {
   return (
     <main className="frame lab" id="main-content" tabIndex={-1}>
+      <Scenes current="/lab" />
       <div className="lab-heading">
         <p className="eyebrow">Systems lab / Simulated sensor data</p>
         <h1 className="display-heading">Neural Parking</h1>
