@@ -43,7 +43,7 @@ Use a browser session of your own, so no other work is touched. Each shell call 
 ```sh
 export CHROME_DEVTOOLS_AXI_SESSION=verify-portfolio
 chrome-devtools-axi open <URL>/<page you changed>
-chrome-devtools-axi emulate --viewport "390x844x3,mobile,touch"
+chrome-devtools-axi emulate --viewport "390x844x1,mobile,touch"
 chrome-devtools-axi screenshot "$(mktemp -d)/phone.png" --full-page
 chrome-devtools-axi emulate --viewport "1280x800x1"
 ```
