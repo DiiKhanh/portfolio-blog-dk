@@ -150,3 +150,51 @@ test("the masthead marks the section last chosen from the home page", async ({ p
   await expect(contact).toHaveCSS("text-decoration-line", "underline");
   await expect(work).toHaveCSS("text-decoration-line", "none");
 });
+
+test("the masthead fits narrow screens and enlarged text", async ({ page, viewport }) => {
+  test.skip(viewport!.width > 832, "One run covers every width.");
+  const browser = await page.context().newCDPSession(page);
+  await browser.send("Page.enable");
+  // The last run widens the text, so that a system font wider than this machine's still fits one row.
+  for (const { standard, wide } of [{ standard: 16 }, { standard: 24 }, { standard: 32 }, { standard: 16, wide: true }]) {
+    // The browser's own text size, which also moves the rem breakpoints.
+    await browser.send("Page.setFontSizes", { fontSizes: { standard } });
+    for (const width of [320, 360, 390, 768]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/lab", { waitUntil: "networkidle" });
+      if (wide) await page.addStyleTag({ content: ".masthead a { font-family: Verdana, sans-serif; letter-spacing: 0.02em; }" });
+      const layout = await page.evaluate(() => {
+        const items = [...document.querySelectorAll(".masthead-inner a, .masthead-inner button")];
+        const middle = (selector: string) => {
+          const { top, bottom } = document.querySelector(selector)!.getBoundingClientRect();
+          return (top + bottom) / 2;
+        };
+        return {
+          toggleOffset: Math.abs(middle(".masthead .wordmark") - middle(".masthead .icon-control")),
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          outside: items.filter((item) => {
+            const { left, right } = item.getBoundingClientRect();
+            return left < 0 || right > document.documentElement.clientWidth;
+          }).length,
+          // A label broken over two lines has text boxes at two heights.
+          broken: items.filter((item) => {
+            const range = document.createRange();
+            range.selectNodeContents(item);
+            return item.tagName === "A" && new Set([...range.getClientRects()].map((box) => Math.round(box.top))).size > 1;
+          }).map((item) => item.textContent),
+          rows: new Set([...document.querySelectorAll(".masthead-links a")].map((link) =>
+            Math.round(link.getBoundingClientRect().top))).size,
+        };
+      });
+      const where = `at ${width}px with ${standard}px ${wide ? "wide " : ""}text`;
+      expect.soft(layout.overflow, `sideways overflow ${where}`).toBeLessThanOrEqual(0);
+      expect.soft(layout.outside, `masthead items off screen ${where}`).toBe(0);
+      expect.soft(layout.broken, `masthead labels broken ${where}`).toEqual([]);
+      // Doubled text on the narrowest phone leaves no room for both on one row in a wide font.
+      if (!(width === 320 && standard === 32)) {
+        expect.soft(layout.toggleOffset, `theme button away from the name ${where}`).toBeLessThan(2);
+      }
+      if (standard === 16) expect.soft(layout.rows, `rows of links ${where}`).toBe(1);
+    }
+  }
+});

@@ -105,6 +105,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               <Link href={`/projects/${companion.slug}`}>{companion.title}</Link>.
             </p>
           )}
+          {project.labLead && (
+            <p className="case-companion reading-measure">
+              {project.labLead}{" "}
+              <Link href="/lab" prefetch={false}>Lab</Link>.
+            </p>
+          )}
           {(project.demo || project.github) && (
             <div className="action-row mt-3">
               {project.demo && (

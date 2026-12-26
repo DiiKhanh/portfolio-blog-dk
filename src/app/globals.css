@@ -128,11 +128,6 @@ button, summary {
   color: var(--foreground);
 }
 
-.masthead-links a {
-  min-width: 2.75rem;
-  justify-content: center;
-}
-
 .masthead .wordmark {
   font-weight: 690;
 }
@@ -294,10 +289,18 @@ body:has(#contact:target) .nav-contact {
   .section-rule { padding-block: 1.1rem 1.4rem; }
 }
 
-@media (max-width: 28rem) {
-  .masthead .wordmark { flex-basis: 100%; }
-  .masthead-links { margin-inline-start: 0; }
-  .masthead .icon-control { margin-inline-start: auto; }
+/* Five links no longer fit beside the name: the theme button joins the name and the links take their own row. */
+@media (max-width: 32rem) {
+  .masthead .wordmark { margin-inline-end: auto; }
+  .masthead-links {
+    order: 1;
+    flex-basis: 100%;
+    /* Tight at 320px, so that wider system fonts than this row was drawn with still fit. */
+    column-gap: clamp(0.5rem, 12vw - 2rem, 1.25rem);
+    margin-inline-start: 0;
+  }
+  /* Fixed, like its icon, so enlarged text does not push it off the name's row. */
+  .masthead .icon-control { width: 44px; height: 44px; margin-inline-start: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

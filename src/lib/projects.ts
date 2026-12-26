@@ -66,6 +66,8 @@ export type Project = {
   span?: string;
   /** Another version of the same work: one sentence that ends with a link to it. */
   companion?: { slug: string; lead: string };
+  /** Text before the link to the Lab, for a project with a scene there. */
+  labLead?: string;
   caseStudy?: CaseStudy;
 };
 
@@ -384,6 +386,7 @@ export const projects: Project[] = [
       slug: "neural-parking-rebuild",
       lead: "This page describes the 2024 team capstone; my later solo rebuild is on its own page:",
     },
+    labLead: "A 3D simulation of the bay sensors, with invented data, is in the",
   },
   {
     slug: "taseven",
