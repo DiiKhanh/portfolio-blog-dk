@@ -5,7 +5,7 @@
 Personal portfolio and technical blog. Site copy is in English.
 
 - Stack: Next.js 16 (App Router, `src/app/`), React 19, TypeScript, Tailwind CSS 4, MDX (`@next/mdx`, `next-mdx-remote`, `gray-matter`), `framer-motion`, `react-aria-components`, `next-themes`.
-- Scripts: `npm run dev`, `npm run build`, `npm run start`, `npm run lint`. There is no test script yet.
+- Scripts: `npm run dev`, `npm run build`, `npm run start`, `npm run lint`. `npm run typecheck` checks types and `npm run test:e2e` runs the browser test against the last build.
 - Content: blog posts are MDX under `src/content/blog/` (`tips/` and `courses/`); project data lives in `src/lib/projects.ts`.
 - Design: `DESIGN.md` is the design-system source of truth. Read it before UI work instead of relying on tokens copied elsewhere.
 - Skills: project skills live in `.agents/skills/` (linked for Claude Code in `.claude/skills/`), pinned by `skills-lock.json`. Install or update them with `npx skills` at project scope.
