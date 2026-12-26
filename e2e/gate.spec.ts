@@ -11,7 +11,12 @@ test("the operator confirms both plates and a queued entry is recorded once", as
   await button("Load 3D").click();
   await expect(button("Play motion")).toBeVisible({ timeout: 30_000 });
   const canvas = main.locator(".gate-scene > canvas");
+  const guide = main.locator(".gate-guide canvas");
+  const plateFrame = () => guide.evaluate((image: HTMLCanvasElement) => image.toDataURL());
+  await expect.poll(() => guide.evaluate((image: HTMLCanvasElement) =>
+    image.getContext("2d")!.getImageData(0, 0, 1, 1).data[3])).toBe(255);
   const still = await canvas.screenshot();
+  const plateStill = await plateFrame();
   await page.waitForTimeout(350);
   expect((await canvas.screenshot()).equals(still)).toBe(true);
   await button("Turn left").press("Enter");
@@ -26,9 +31,13 @@ test("the operator confirms both plates and a queued entry is recorded once", as
   await page.mouse.up();
   await expect.poll(async () => (await canvas.screenshot()).equals(still)).toBe(false);
   await button("Reset view").press("Enter");
+  await expect.poll(async () => (await plateFrame()) === plateStill).toBe(true);
   await button("Play motion").press("Enter");
-  await expect.poll(async () => (await canvas.screenshot()).equals(still)).toBe(false);
+  // On software WebGL a screenshot can block until the animation ends.
+  // Probe the live bumper crop during motion, then compare the full scene at rest.
+  await expect.poll(async () => (await plateFrame()) === plateStill).toBe(false);
   await expect(status).toContainText("TEST248", { timeout: 30_000 });
+  await expect.poll(async () => (await canvas.screenshot()).equals(still)).toBe(false);
   await expect(main.getByRole("listitem")).toHaveCount(0);
   await button("Confirm entry").press("Enter");
   await expect(main.getByRole("listitem")).toHaveText([/TEST248/]);
