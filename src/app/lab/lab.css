@@ -77,7 +77,7 @@
   .lab .action-row { column-gap: 0.75rem; font-size: 0.9rem; }
 }
 
-/* Four view controls do not fit one row here, so they sit two by two. */
-@media (max-width: 22.5rem) {
+/* Four view controls do not fit one row in every phone font, so they sit two by two. */
+@media (max-width: 30rem) {
   .lab-tools .action-row { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 1.75rem; }
 }

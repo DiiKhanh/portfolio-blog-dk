@@ -295,7 +295,8 @@ body:has(#contact:target) .nav-contact {
   .masthead-links {
     order: 1;
     flex-basis: 100%;
-    column-gap: min(1.25rem, 4vw);
+    /* Tight at 320px, so that wider system fonts than this row was drawn with still fit. */
+    column-gap: clamp(0.5rem, 12vw - 2rem, 1.25rem);
     margin-inline-start: 0;
   }
   /* Fixed, like its icon, so enlarged text does not push it off the name's row. */
