@@ -1,0 +1,141 @@
+.gate-scene {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: var(--art);
+}
+
+.gate-scene canvas { width: 100%; height: 100%; }
+
+.gate-phone {
+  pointer-events: none;
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  height: 90%;
+  width: 24.8%;
+  background: #f5f5ee;
+  color: #19231c;
+  border: 0.66cqw solid #090b11;
+  border-radius: 4cqw;
+  padding: 1cqw 1.15cqw;
+  transform: perspective(95cqw) rotateY(-10deg) rotateZ(5deg);
+  box-shadow: 0 0 0 0.17cqw #b2b3b9, 0.43cqw 0.1cqw 0 0.1cqw #424556, 1cqw 2cqw 3cqw #0007;
+  font: 600 1.35cqw/1.35 system-ui;
+}
+
+.dark .gate-phone { background: #141917; color: #f3f5e9; }
+.gate-top, .gate-station { display: flex; justify-content: space-between; align-items: center; }
+.gate-top { padding: 0 1cqw; font-size: 1.08cqw; }
+.gate-top i { width: 7cqw; height: 1.75cqw; border-radius: 1cqw; background: black; }
+.gate-station { font: 600 1.02cqw monospace; margin: 1.7cqw 0 0.5cqw; }
+.gate-station span { color: #3e6935; font-family: system-ui; }
+.dark .gate-station span { color: #cfee9b; }
+.gate-phone > strong { font-size: 2.55cqw; letter-spacing: -0.05em; }
+.gate-guide { position: relative; overflow: hidden; height: 14cqw; border-radius: 2cqw 2cqw 0 0; margin-top: 1.25cqw; background: #151e19; }
+.gate-guide canvas { object-fit: cover; }
+.gate-guide::after {
+  content: "";
+  position: absolute;
+  inset: 3.95cqw 2.3cqw 2.2cqw;
+  border: 0.18cqw solid #fff;
+  border-radius: 0.45cqw;
+  box-shadow: 0 0 0 5cqw #0a121759;
+}
+.gate-ticket { border-radius: 0 0 2cqw 2cqw; padding: 1.15cqw; background: white; }
+.dark .gate-ticket { background: #232a25; }
+.gate-ticket small { font: 550 1cqw monospace; letter-spacing: 0.06em; }
+.gate-ticket b { display: block; font: 600 2.25cqw/1.8 monospace; border-bottom: 0.1cqw solid #81a46c; }
+.gate-ticket div, .gate-ticket strong { display: block; text-align: center; margin-top: 1.15cqw; border-radius: 2cqw; padding: 0.9cqw 0; }
+.gate-ticket strong { background: #19231c; color: #f5f5ee; }
+.dark .gate-ticket strong { background: #f5f5ee; color: #19231c; }
+
+.gate-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: center / cover url("/lab/gate/light.webp");
+}
+.dark .gate-poster { background-image: url("/lab/gate/dark.webp"); }
+.gate-scene > canvas { display: block; touch-action: pan-y pinch-zoom; cursor: grab; }
+.gate-scene > canvas:active { cursor: grabbing; }
+.gate-scene:focus-visible { outline-offset: 2px; }
+.gate-tools .action-row { display: flex; justify-content: space-between; }
+.gate-phone .offline { color: #875103; }
+.dark .gate-phone .offline { color: #ffcc75; }
+.gate-receipt {
+  margin-top: 2cqw;
+  background: #fffbf3;
+  color: #362921;
+  padding: 1.5cqw;
+  border-radius: 2cqw;
+}
+.dark .gate-receipt { background: #312c26; color: #f6eddd; }
+.gate-receipt h2 { font: 600 2.28cqw/1.6 Georgia, serif; margin-bottom: 1.3cqw; }
+.gate-receipt div { font-size: 1.14cqw; color: #2c623c; }
+.dark .gate-receipt div { color: #a8d899; }
+.gate-receipt small, .gate-receipt p { font: 600 1.2cqw monospace; }
+.gate-receipt b { display: block; font: 700 3.5cqw/1.8 monospace; }
+.gate-receipt strong {
+  display: block;
+  margin-block: 1.2cqw;
+  padding-top: 1.2cqw;
+  border-top: 0.15cqw dashed #8b9884;
+  font-size: 1.9cqw;
+}
+.gate-actions { gap: 0.75rem; }
+.gate-actions p { max-width: 60ch; }
+.gate-actions button[aria-disabled="true"] { cursor: wait; }
+.gate-note { color: var(--foreground-muted); margin-block: 0.75rem; max-width: 65ch; }
+.gate-log { border-block: 1px solid var(--border); padding-block: 0.75rem; }
+.gate-log ol { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font: 0.9rem/1.65 var(--font-mono); }
+@media (min-width: 60rem) {
+  .gate-experiment {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 1rem;
+  }
+  .gate-experiment > * { grid-column: 1 / -1; }
+  .gate-experiment .lab-heading { grid-column: 1; }
+  .gate-actions {
+    grid-area: 1 / 2;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    padding-block: 0 1rem;
+    text-align: right;
+  }
+}
+@media (max-width: 42rem) {
+  .gate-scene { aspect-ratio: 3 / 5; }
+  .gate-phone {
+    width: 54%;
+    height: 100cqw;
+    top: 62cqw;
+    left: 23%;
+    border-width: 1.5cqw;
+    border-radius: 8cqw;
+    padding: 2cqw 2.5cqw;
+    font-size: 3.8cqw;
+    transform: perspective(160cqw) rotateY(6deg) rotateZ(-4deg);
+  }
+  .gate-top { font-size: 3.65cqw; padding-inline: 2.5cqw; }
+  .gate-top i { height: 4cqw; width: 14cqw; border-radius: 3cqw; }
+  .gate-station { font-size: 3.6cqw; margin-block: 3cqw 1cqw; }
+  .gate-phone > strong { font-size: 5.8cqw; }
+  .gate-guide { height: 28cqw; margin-top: 2cqw; border-radius: 4cqw 4cqw 0 0; }
+  .gate-guide::after { inset: 8cqw 4cqw 3.8cqw; border-width: 0.4cqw; box-shadow: 0 0 0 9cqw #0a121759; }
+  .gate-ticket { padding: 2cqw; border-radius: 0 0 4cqw 4cqw; }
+  .gate-ticket small, .gate-receipt small, .gate-receipt p { font-size: 3.75cqw; }
+  .gate-ticket b { font-size: 5.6cqw; line-height: 1.5; }
+  .gate-ticket div, .gate-ticket strong { padding-block: 1.4cqw; border-radius: 6cqw; }
+  .gate-receipt { border-radius: 4cqw; padding: 3cqw; margin-top: 3cqw; }
+  .gate-receipt h2 { font-size: 5cqw; margin-bottom: 3cqw; }
+  .gate-receipt b { font-size: 7.4cqw; }
+  .gate-receipt div { font-size: 3.9cqw; }
+  .gate-receipt strong { font-size: 4.2cqw; padding-top: 3cqw; margin-block: 3cqw; }
+  .gate-tools .action-row { width: 100%; column-gap: 0.5rem; }
+  .gate-poster { background-image: url("/lab/gate/light-mobile.webp"); }
+  .dark .gate-poster { background-image: url("/lab/gate/dark-mobile.webp"); }
+}

@@ -4,6 +4,7 @@ import Link from "next/link";
 const scenes = [
   { href: "/lab", name: "Bay sensors" },
   { href: "/lab/blind-spots", name: "Blind spots" },
+  { href: "/lab/gate", name: "Gate check-in" },
 ];
 
 export function Scenes({ current }: { current: string }) {
