@@ -131,6 +131,8 @@
   align-self: start;
   max-height: calc(100dvh - var(--masthead-height) - 2rem);
   overflow-y: auto;
+  /* Room for the focus outline (2px wide, 3px offset, 1px for subpixel rounding) around a link the rail scrolls into view. */
+  scroll-padding-block: 6px;
   padding: 0.8rem 0.3rem 0.4rem;
   border-top: 1px solid var(--border);
 }

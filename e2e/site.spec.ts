@@ -94,9 +94,6 @@ function focusFault() {
       if (inner.top - reach < outer.top - 1) cut.push("top");
       if (inner.bottom + reach > outer.bottom + 1) cut.push("bottom");
     }
-    // Known site fault, left in place: a scrolled article rail cuts the top or bottom edge of the
-    // outline. Remove this line together with the fix.
-    if (parent.matches(".post-rail") && (cut.join() === "top" || cut.join() === "bottom")) continue;
     if (cut.length) return `${label} has its focus outline clipped (${cut.join(", ")}) by .${parent.className}`;
   }
   return null;
