@@ -103,19 +103,31 @@ const heading = [25, -17, 27];
 const eventDuration = 2200;
 const turnDuration = 500;
 
-export function mount(canvas: HTMLCanvasElement, night: boolean, initial: number, ready: () => void, fail: () => void, report: (step: number) => void) {
+const isNight = () => document.documentElement.classList.contains("dark");
+
+function release(scene: Scene) {
+  scene.environment?.dispose();
+  const maps = new Set<Texture>();
+  scene.traverse(item => {
+    if (item instanceof DirectionalLight) item.shadow.dispose();
+    if (item instanceof InstancedMesh) item.dispose();
+    if (!(item instanceof Mesh || item instanceof Sprite)) return;
+    if (item instanceof Mesh) item.geometry.dispose();
+    const material = item.material;
+    if (material.map) maps.add(material.map);
+    if (material instanceof ShaderMaterial) maps.add(material.uniforms.road.value);
+    material.dispose();
+  });
+  for (const map of maps) map.dispose();
+}
+
+export function mount(canvas: HTMLCanvasElement, initial: number, ready: () => void, fail: () => void, report: (step: number) => void) {
   const context = canvas.getContext("webgl2", { antialias: true });
-  if (!context || (night && !context.getExtension("EXT_color_buffer_float"))) {
-    throw new Error("Required WebGL features unavailable");
-  }
+  if (!context) throw new Error("WebGL 2 is unavailable");
   const renderer = new WebGLRenderer({ canvas, context });
   renderer.localClippingEnabled = true;
-  renderer.shadowMap.enabled = !night;
   renderer.shadowMap.type = PCFShadowMap;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = night ? 1.08 : 0.96;
-  const scene = new Scene();
-  const world = build(scene, night);
   const camera = new PerspectiveCamera(32, 1, 0.2, 140);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let visible = false;
@@ -134,6 +146,31 @@ export function mount(canvas: HTMLCanvasElement, night: boolean, initial: number
   let elapsed = 0;
   let duration = 0;
 
+  function soften({ mirror, sun }: ReturnType<typeof build>) {
+    mirror?.getRenderTarget().setSize(384, 256);
+    sun.shadow.mapSize.set(768, 768);
+    sun.shadow.map?.dispose();
+    sun.shadow.map = null;
+  }
+
+  function open(night: boolean) {
+    // The wet road renders its reflection into a floating-point target.
+    if (night && !context!.getExtension("EXT_color_buffer_float")) throw new Error("Reflections are unavailable");
+    renderer.shadowMap.enabled = !night;
+    renderer.toneMappingExposure = night ? 1.08 : 0.96;
+    const scene = new Scene();
+    const world = build(scene, night);
+    if (quality < 1) soften(world);
+    return { night, scene, world };
+  }
+
+  let look = open(isNight());
+
+  function close() {
+    look.world.mirror?.dispose();
+    release(look.scene);
+  }
+
   function resize() {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
@@ -143,6 +180,31 @@ export function mount(canvas: HTMLCanvasElement, night: boolean, initial: number
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     invalidate();
+  }
+
+  function draw() {
+    const azimuth = MathUtils.degToRad(angle);
+    const step = look.world.position(time, azimuth);
+    if (current !== step) {
+      current = step;
+      report(step);
+    }
+    const elevation = MathUtils.degToRad(look.night ? 33 : 36);
+    const distance = Math.max(look.night ? 31.3 : 38.8, (look.night ? 40 : 52) / camera.aspect);
+    camera.position.setFromSphericalCoords(distance, quarter - elevation, azimuth);
+    const center = look.night ? 0 : -1.05;
+    camera.position.y += center;
+    camera.lookAt(0, center, 0);
+    try {
+      renderer.render(look.scene, camera);
+    } catch {
+      fail();
+      return;
+    }
+    if (!initialized) {
+      initialized = true;
+      ready();
+    }
   }
 
   function tick(stamp: number) {
@@ -155,10 +217,7 @@ export function mount(canvas: HTMLCanvasElement, night: boolean, initial: number
       slowFrames = delta > 1000 / 30 ? slowFrames + 1 : 0;
       if (slowFrames >= 5) {
         quality = 0.68;
-        world.mirror?.getRenderTarget().setSize(384, 256);
-        world.sun.shadow.mapSize.set(768, 768);
-        world.sun.shadow.map?.dispose();
-        world.sun.shadow.map = null;
+        soften(look.world);
         resize();
       }
     }
@@ -167,28 +226,7 @@ export function mount(canvas: HTMLCanvasElement, night: boolean, initial: number
     const progress = MathUtils.smootherstep(t, 0, 1);
     time = MathUtils.lerp(startTime, target, progress);
     angle = MathUtils.lerp(startAngle, goal, progress);
-    const azimuth = MathUtils.degToRad(angle);
-    const step = world.position(time, azimuth);
-    if (current !== step) {
-      current = step;
-      report(step);
-    }
-    const elevation = MathUtils.degToRad(night ? 33 : 36);
-    const distance = Math.max(night ? 31.3 : 38.8, (night ? 40 : 52) / camera.aspect);
-    camera.position.setFromSphericalCoords(distance, quarter - elevation, azimuth);
-    const center = night ? 0 : -1.05;
-    camera.position.y += center;
-    camera.lookAt(0, center, 0);
-    try {
-      renderer.render(scene, camera);
-    } catch {
-      fail();
-      return;
-    }
-    if (!initialized) {
-      initialized = true;
-      ready();
-    }
+    draw();
     if (t < 1) invalidate();
     else previous = 0;
   }
@@ -206,9 +244,27 @@ export function mount(canvas: HTMLCanvasElement, night: boolean, initial: number
     visibility();
   });
   const size = new ResizeObserver(resize);
+  // Mutation callbacks run before the next paint, so the page and the scene change in the same frame.
+  // The scene is redrawn even out of view: scrolling back must not show the previous look.
+  const theme = new MutationObserver(() => {
+    const night = isNight();
+    if (night === look.night) return;
+    try {
+      close();
+      look = open(night);
+    } catch {
+      fail();
+      return;
+    }
+    previous = 0;
+    slowFrames = 0;
+    draw();
+    invalidate();
+  });
   resize();
   observer.observe(canvas);
   size.observe(canvas);
+  theme.observe(document.documentElement, { attributeFilter: ["class"] });
   document.addEventListener("visibilitychange", visibility);
   reduced.addEventListener("change", invalidate);
 
@@ -247,24 +303,12 @@ export function mount(canvas: HTMLCanvasElement, night: boolean, initial: number
       cancelAnimationFrame(frame);
       size.disconnect();
       observer.disconnect();
+      theme.disconnect();
       document.removeEventListener("visibilitychange", visibility);
       reduced.removeEventListener("change", invalidate);
       canvas.removeEventListener("pointerdown", start);
       canvas.removeEventListener("pointermove", move);
-      world.mirror?.dispose();
-      world.sun.shadow.dispose();
-      scene.environment?.dispose();
-      const maps = new Set<Texture>();
-      scene.traverse(item => {
-        if (item instanceof InstancedMesh) item.dispose();
-        if (!(item instanceof Mesh || item instanceof Sprite)) return;
-        if (item instanceof Mesh) item.geometry.dispose();
-        const material = item.material;
-        if (material.map) maps.add(material.map);
-        if (material instanceof ShaderMaterial) maps.add(material.uniforms.road.value);
-        material.dispose();
-      });
-      for (const map of maps) map.dispose();
+      close();
       renderer.dispose();
     },
   };

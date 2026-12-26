@@ -22,6 +22,7 @@ export function Navbar() {
                     <SectionLink href="/#projects" className="nav-work" aria-current={inProject ? "true" : undefined}>Work</SectionLink>
                     <Link href="/blog" aria-current={inBlog ? (pathname === "/blog" ? "page" : "true") : undefined}>Writing</Link>
                     <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined}>Services</Link>
+                    <Link href="/lab" prefetch={false} aria-current={pathname === "/lab" ? "page" : undefined}>Lab</Link>
                     <SectionLink href="/#contact" className="nav-contact">Contact</SectionLink>
                 </nav>
                 <ThemeToggle />

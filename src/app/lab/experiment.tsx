@@ -6,11 +6,11 @@ import { bayName, delivery, parking } from "./scenarios";
 import { Plan } from "./plan";
 import type { mount } from "./renderer";
 
-export function Experiment({ night, autoLoad }: { night: boolean; autoLoad: boolean }) {
+export function Experiment() {
   const [index, setIndex] = useState(0);
   const [reading, setReading] = useState(0);
   const [email, setEmail] = useState(0);
-  const [mode, setMode] = useState<"plan" | "loading" | "ready" | "failed">(autoLoad ? "loading" : "plan");
+  const [mode, setMode] = useState<"plan" | "loading" | "ready" | "failed">("plan");
   const canvas = useRef<HTMLCanvasElement>(null);
   const viewer = useRef<ReturnType<typeof mount> | null>(null);
   const active = mode === "loading" || mode === "ready";
@@ -32,7 +32,7 @@ export function Experiment({ night, autoLoad }: { night: boolean; autoLoad: bool
       if (cancelled) return;
       const step = initialStep();
       setReading(step);
-      viewer.current = mount(target, night, step, () => {
+      viewer.current = mount(target, step, () => {
         if (!cancelled) setMode("ready");
       }, fail, setReading);
     }).catch(fail);
@@ -43,7 +43,7 @@ export function Experiment({ night, autoLoad }: { night: boolean; autoLoad: bool
       viewer.current?.dispose();
       viewer.current = null;
     };
-  }, [active, night]);
+  }, [active]);
 
   useEffect(() => {
     viewer.current?.update(index);

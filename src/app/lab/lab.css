@@ -1,6 +1,6 @@
 .lab { padding-block: 1.25rem; }
 
-.lab-heading, .lab-tools, .lab-event {
+.lab-tools, .lab-event {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -8,10 +8,10 @@
   gap: 0.5rem;
 }
 
-.lab-heading { margin-bottom: 1rem; align-items: end; }
+.lab-heading { margin-bottom: 1rem; }
 .lab-heading .display-heading { font-size: clamp(2rem, 5vw, 3.25rem); }
 
-.lab button, .lab nav a {
+.lab button {
   min-height: 2.75rem;
   display: inline-flex;
   align-items: center;
@@ -19,9 +19,7 @@
 }
 
 .lab button:not(.filled-action) { color: var(--primary); }
-.lab nav a:not([aria-current]) { color: var(--foreground-muted); }
-
-.lab a:not(nav a), .lab nav [aria-current], .lab button:not(.filled-action):hover {
+.lab a, .lab button:not(.filled-action):hover {
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
@@ -77,4 +75,9 @@
   .lab-mail { grid-template-columns: 1fr; gap: 1rem; }
   .lab-tools p { display: none; }
   .lab .action-row { column-gap: 0.75rem; font-size: 0.9rem; }
+}
+
+/* Four view controls do not fit one row here, so they sit two by two. */
+@media (max-width: 22.5rem) {
+  .lab-tools .action-row { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 1.75rem; }
 }
