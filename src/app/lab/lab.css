@@ -1,0 +1,80 @@
+.lab { padding-block: 1.25rem; }
+
+.lab-heading, .lab-tools, .lab-event {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lab-heading { margin-bottom: 1rem; align-items: end; }
+.lab-heading .display-heading { font-size: clamp(2rem, 5vw, 3.25rem); }
+
+.lab button, .lab nav a {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 650;
+}
+
+.lab button:not(.filled-action) { color: var(--primary); }
+.lab nav a:not([aria-current]) { color: var(--foreground-muted); }
+
+.lab a:not(nav a), .lab nav [aria-current], .lab button:not(.filled-action):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.lab-view {
+  aspect-ratio: 1.93;
+  position: relative;
+  background: var(--art);
+  color: var(--art-ink);
+}
+
+.lab-view :is(canvas, svg) {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+
+.lab-view svg { background: var(--art); }
+.lab-view canvas { cursor: grab; }
+.lab-view canvas:active { cursor: grabbing; }
+
+.lab-tools {
+  position: relative;
+  padding-block: 0.25rem;
+  color: var(--foreground-muted);
+  font-size: 0.94rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.lab-event { padding-block: 0.78rem 0.6rem; }
+.lab-event .eyebrow { margin-bottom: 0.35rem; color: var(--primary); }
+.lab-mail {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.lab-mail svg { background: var(--art); color: var(--art-ink); }
+.lab-mail h2 { font-size: 1.6rem; font-weight: 740; line-height: 1.1; }
+.lab-mail > div:last-child { display: grid; gap: 0.8rem; }
+
+@media (min-width: 65rem) and (max-height: 51rem) {
+  .lab-view { aspect-ratio: 2.14; }
+}
+
+@media (max-width: 42rem) {
+  .lab { padding-block: 1.2rem; }
+  .lab-heading { margin-bottom: 0.5rem; }
+  .lab-view { aspect-ratio: 1.22; }
+  .lab-mail { grid-template-columns: 1fr; gap: 1rem; }
+  .lab-tools p { display: none; }
+  .lab .action-row { column-gap: 0.75rem; font-size: 0.9rem; }
+}
