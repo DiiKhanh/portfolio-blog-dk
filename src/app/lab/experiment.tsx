@@ -51,13 +51,15 @@ export function Experiment() {
 
   return (
     <>
-      <div className="lab-view" role="img" aria-label={`Parking lot. Free bays ${free.join(", ")}.`}>
+      <div className="lab-view" data-ready={ready || undefined} role="img" aria-label={`Parking lot. Free bays ${free.join(", ")}.`}>
+        <Plan state={state} />
         {active && <canvas ref={canvas} />}
-        {!ready && <Plan state={state} />}
       </div>
       <div className="lab-tools">
-        {ready && <p>Drag sideways to orbit</p>}
         <div className="action-row">
+          <button aria-disabled={mode === "loading"} onClick={() => setMode(ready ? "plan" : "loading")}>
+            {{ plan: "Load 3D", loading: "Loading 3D...", ready: "Show plan", failed: "Retry 3D" }[mode]}
+          </button>
           {ready && (
             <>
               <button onClick={() => viewer.current?.turn(-30)}>Turn left</button>
@@ -65,10 +67,8 @@ export function Experiment() {
               <button onClick={() => viewer.current?.reset()}>Reset view</button>
             </>
           )}
-          <button aria-disabled={mode === "loading"} onClick={() => setMode(ready ? "plan" : "loading")}>
-            {{ plan: "Load 3D", loading: "Loading 3D...", ready: "Show plan", failed: "Retry 3D" }[mode]}
-          </button>
         </div>
+        {ready && <p>Drag sideways to orbit</p>}
       </div>
       {mode === "failed" && <p role="alert">3D unavailable. The diagram still follows each event.</p>}
       <div className="lab-event">
@@ -77,7 +77,8 @@ export function Experiment() {
           <p>{state.note}</p>
         </div>
         <div className="action-row">
-          {index > 0 && <button onClick={() => setIndex(index - 1)}>Previous</button>}
+          {/* Always present, so Next event does not move under the finger. */}
+          <button aria-disabled={index === 0} onClick={() => setIndex(Math.max(0, index - 1))}>Previous</button>
           <button className="filled-action" onClick={() => setIndex((index + 1) % parking.length)}>
             {index === parking.length - 1 ? "Start again" : "Next event"}
           </button>
@@ -92,7 +93,7 @@ export function Experiment() {
           <p className="eyebrow">Worklane / Simulated requests</p>
           <h2>When does an email leave?</h2>
           <p>The dot tracks the third request through the queue.</p>
-          <p aria-live="polite">{message.note}</p>
+          <p className="lab-note" aria-live="polite">{message.note}</p>
           <div className="action-row">
             <button onClick={() => setEmail((email + 1) % delivery.length)}>
               {email === delivery.length - 1 ? "Reset requests" : "Next request step"}

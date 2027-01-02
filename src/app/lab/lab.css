@@ -31,15 +31,30 @@
 
 .lab button {
   min-height: 2.75rem;
+  border-radius: 0.3rem;
   display: inline-flex;
   align-items: center;
   font-weight: 650;
 }
 
 .lab button:not(.filled-action) { color: var(--primary); }
-.lab a, .lab button:not(.filled-action):hover {
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
+.lab a { text-decoration: underline; text-underline-offset: 0.22em; }
+
+/* Still focusable, so a repeated press does not lose its place. */
+.lab button[aria-disabled="true"] { cursor: default; }
+.lab button[aria-disabled="true"]:not(.filled-action) { opacity: 0.45; }
+.lab .filled-action[aria-disabled="true"] {
+  color: var(--foreground);
+  background: var(--background-secondary);
+  box-shadow: none;
+  cursor: progress;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lab button:not(.filled-action, [aria-disabled="true"]):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
 }
 
 .lab-view {
@@ -57,6 +72,18 @@
 }
 
 .lab-view svg { background: var(--art); }
+
+/* The plan clears before the scene fades in: overlapped, two views of one lot read as neither. */
+.lab-view canvas { opacity: 0; }
+.lab-view[data-ready] canvas {
+  opacity: 1;
+  transition: opacity 320ms ease var(--exit-time);
+}
+.lab-view[data-ready] svg {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--exit-time) ease, visibility 0s var(--exit-time);
+}
 .lab-view canvas { cursor: grab; }
 .lab-view canvas:active { cursor: grabbing; }
 
@@ -69,6 +96,8 @@
 }
 
 .lab-event { padding-block: 0.78rem 0.6rem; }
+/* Two lines are kept free for the longest note, so the buttons below stay under the finger. */
+.lab-note { min-height: 3rem; }
 .lab-event .eyebrow { margin-bottom: 0.35rem; color: var(--primary); }
 .lab-mail {
   margin-top: 2.5rem;
@@ -92,6 +121,7 @@
   .lab-view { aspect-ratio: 1.22; }
   .lab-mail { grid-template-columns: 1fr; gap: 1rem; }
   .lab-tools p { display: none; }
+  .lab-event > div[role="status"] { min-height: 4.5rem; }
   .lab .action-row { column-gap: 0.75rem; font-size: 0.9rem; }
 }
 
