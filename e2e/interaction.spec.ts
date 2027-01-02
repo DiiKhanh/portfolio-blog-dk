@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 /** Holds back matching requests until the returned function is called, to see what a slow network shows. */
 async function hold(page: Page, matches: (url: URL) => boolean) {
@@ -10,6 +10,9 @@ async function hold(page: Page, matches: (url: URL) => boolean) {
   });
   return release;
 }
+
+const underlined = (links: Locator) =>
+  links.evaluateAll((all) => all.filter((link) => getComputedStyle(link).textDecorationLine.includes("underline")).map((link) => link.textContent));
 
 test("a project card and a post row open from anywhere on them", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
@@ -65,6 +68,63 @@ test("a menu link is marked while its page is on the way", async ({ page }) => {
   await expect(page).toHaveURL(/\/blog$/);
 });
 
+test("only the pressed link is marked while its page is on the way", async ({ page }) => {
+  const menu = page.getByRole("navigation", { name: "Main navigation" }).getByRole("link");
+  const scenes = page.getByRole("navigation", { name: "Lab scenes" }).getByRole("link");
+  let release = await hold(page, (url) => url.pathname === "/lab");
+  await page.goto("/#projects");
+  await expect.poll(() => underlined(menu)).toEqual(["Work"]);
+  await menu.filter({ hasText: "Lab" }).press("Enter");
+  await expect.poll(() => underlined(menu)).toEqual(["Lab"]);
+  release();
+  await expect(page).toHaveURL(/\/lab$/);
+  await expect.poll(() => underlined(scenes)).toEqual(["Bay sensors"]);
+
+  release = await hold(page, (url) => url.pathname === "/lab/blind-spots");
+  await scenes.filter({ hasText: "Blind spots" }).press("Enter");
+  await expect.poll(() => underlined(scenes)).toEqual(["Blind spots"]);
+  release();
+  await expect(page).toHaveURL(/\/lab\/blind-spots$/);
+  await expect.poll(() => underlined(scenes)).toEqual(["Blind spots"]);
+});
+
+test("with reduced motion an outdated list still dims", async ({ page, viewport }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/blog", { waitUntil: "networkidle" });
+  const release = await hold(page, (url) => url.searchParams.get("tag") === "Go");
+  const list = page.locator(".post-list");
+  await expect(list).toHaveCSS("opacity", "1");
+  if (viewport!.width < 700) await page.getByRole("combobox").selectOption("Go");
+  else await page.getByRole("button", { name: "Go", exact: true }).click();
+  await expect(list).toHaveCSS("opacity", "0.45");
+  release();
+  await expect(list).toHaveCSS("opacity", "1");
+});
+
+test("loading 3D leaves the main buttons where they are", async ({ page, viewport }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const place = async (button: Locator) => {
+    const { x, y } = (await button.boundingBox())!;
+    return [Math.round(x), Math.round(y + await page.evaluate(() => scrollY))];
+  };
+
+  await page.goto("/lab", { waitUntil: "networkidle" });
+  const next = page.getByRole("button", { name: "Next event" });
+  const nextBefore = await place(next);
+  await page.getByRole("button", { name: "Load 3D" }).press("Enter");
+  await expect(page.getByRole("button", { name: "Reset view" })).toBeVisible({ timeout: 30_000 });
+  expect(await place(next), "Next event").toEqual(nextBefore);
+
+  // Above 60rem the gate button is right-aligned beside the title.
+  if (viewport!.width > 700) await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto("/lab/gate", { waitUntil: "networkidle" });
+  const main = page.locator(".gate-actions .filled-action");
+  const mainBefore = await place(main);
+  await main.press("Enter");
+  await expect(page.getByRole("button", { name: "Disconnect" })).toBeVisible({ timeout: 30_000 });
+  expect(await place(main), "gate button").toEqual(mainBefore);
+});
+
 test("stepping through the lab keeps each button in place", async ({ page }) => {
   await page.goto("/lab", { waitUntil: "networkidle" });
   for (const [start, steps] of [["Next event", 3], ["Next request step", 4]] as const) {
@@ -99,6 +159,26 @@ test("the outline follows the section being read in both directions", async ({ p
   // Scrolled back: the heading is still on screen, but the text above it belongs to the section before.
   await read(1, 300);
   await expect(marked).toHaveAttribute("href", await href(0));
+});
+
+test("the outline marks the last visible section at the end of the page", async ({ page, viewport }) => {
+  test.skip(viewport!.width < 700, "The outline is a closed disclosure on phones.");
+  const marked = page.locator(".rail-desktop [aria-current]");
+  const last = page.locator(".rail-desktop a").last();
+  // Two frames, so the outline has answered the scroll or resize before it is read.
+  const settled = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+
+  // Too tall for the last heading to reach the reading line, then reached by resizing instead.
+  for (const heights of [[1100], [900, 1100]]) {
+    await page.setViewportSize({ width: 1440, height: heights[0] });
+    await page.goto("/blog/typescript-generics", { waitUntil: "networkidle" });
+    await last.click();
+    for (const height of heights) {
+      await page.setViewportSize({ width: 1440, height });
+      await settled();
+      expect(await marked.textContent(), `${heights.join(" to ")}px high, at ${height}px`).toBe(await last.textContent());
+    }
+  }
 });
 
 test("back to top cannot be reached before it is shown", async ({ page }) => {

@@ -23,7 +23,7 @@
   font-weight: 650;
 }
 
-.lab .lab-scenes a:not([aria-current]) { text-decoration: none; }
+.lab .lab-scenes a:not([aria-current], :has([data-pending])) { text-decoration: none; }
 .lab .lab-scenes a:hover { text-decoration: underline; }
 
 .lab-heading { margin-bottom: 1rem; }
@@ -128,4 +128,6 @@
 /* Four view controls do not fit one row in every phone font, so they sit two by two. */
 @media (max-width: 30rem) {
   .lab-tools .action-row { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 1.75rem; }
+  /* The second row is kept free before 3D loads, so Next event does not drop when it fills. */
+  .lab-view + .lab-tools .action-row { align-content: start; min-height: 5.75rem; }
 }

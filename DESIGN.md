@@ -43,6 +43,6 @@ Route changes, filters, theme switching, disclosures, and reading controls respo
 
 Something that appears takes `200ms` and leaves in `120ms`: the Back to top button rises `0.5rem` as it fades. A copy button swaps its label for a check mark and "Copied" in `160ms`. A Lab plan clears in `120ms` before its scene fades in over `320ms`, and the gate still dissolves into its scene in `400ms`. A control that is not available yet stays in place, muted, so its neighbours do not move.
 
-Reduced motion removes transforms and transitions from this feedback. Focus outlines, active insets and tints, links, and selected states remain visible.
+Reduced motion removes transforms and transitions from this feedback. Focus outlines, active insets and tints, links, and selected states remain visible, and a list still waiting for its posts dims at once.
 
 The shared tokens and interactions live in [globals.css](src/app/globals.css). Route styles live in [home.css](src/app/home.css), [project.css](src/app/projects/project.css), [services.css](src/app/services/services.css), [blog.css](src/app/blog/blog.css), and [lab.css](src/app/lab/lab.css).

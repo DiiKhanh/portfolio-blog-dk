@@ -136,8 +136,8 @@ button, summary {
 }
 
 .masthead-links a[aria-current],
-body:has(#projects:target) .nav-work,
-body:has(#contact:target) .nav-contact {
+body:has(#projects:target):not(:has(.masthead-links [data-pending])) .nav-work,
+body:has(#contact:target):not(:has(.masthead-links [data-pending])) .nav-contact {
   color: var(--primary);
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
@@ -150,9 +150,13 @@ body:has(#contact:target) .nav-contact {
   text-decoration-thickness: 2px;
 }
 
-:is(.masthead-links, .lab-scenes):has([data-pending]) a[aria-current]:not(:has([data-pending])) {
-  color: var(--foreground);
+:is(.masthead-links, .lab-scenes):has([data-pending]) a[aria-current]:not(:has([data-pending])),
+body:has(.masthead-links [data-pending]) .lab-scenes a[aria-current] {
   text-decoration-line: none;
+}
+
+.masthead-links:has([data-pending]) a[aria-current]:not(:has([data-pending])) {
+  color: var(--foreground);
 }
 
 .masthead a:active {

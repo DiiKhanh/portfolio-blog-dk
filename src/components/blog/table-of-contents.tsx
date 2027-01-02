@@ -12,8 +12,12 @@ export function TableOfContents({ headings }: { headings: TocHeading[] }) {
     useEffect(() => {
         const targets = headings.flatMap(({ id }) => document.getElementById(id) ?? []);
         // The section being read is the last one whose heading has passed the line below the masthead.
-        const markSection = () =>
-            setActiveId(targets.findLast((heading) => heading.getBoundingClientRect().top <= READING_LINE)?.id ?? "");
+        const markSection = () => {
+            // At the end of the page the last headings cannot rise to the line, so every visible one counts.
+            const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+            const line = atEnd ? window.innerHeight : READING_LINE;
+            setActiveId(targets.findLast((heading) => heading.getBoundingClientRect().top <= line)?.id ?? "");
+        };
 
         markSection();
         window.addEventListener("scroll", markSection, { passive: true });
