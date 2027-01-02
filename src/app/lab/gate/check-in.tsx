@@ -116,6 +116,7 @@ export function CheckIn() {
     <>
       <div
         className="gate-scene"
+        data-ready={ready || undefined}
         role="img"
         tabIndex={ready ? 0 : undefined}
         aria-label={ready ? `${message} Use left and right arrows to turn, Home to reset.` : "An iPhone frames TEST248 on a car at a parking barrier."}
@@ -127,7 +128,7 @@ export function CheckIn() {
           event.preventDefault();
         }}
       >
-        {!ready && <div className="gate-poster" />}
+        <div className="gate-poster" />
         {active && (
           <>
             <canvas key={resolvedTheme} ref={canvas} />
@@ -161,16 +162,6 @@ export function CheckIn() {
           </>
         )}
       </div>
-      {ready && (
-        <div className="lab-tools gate-tools">
-          <p>Drag sideways to turn</p>
-          <div className="action-row">
-            <button onClick={() => viewer.current?.turn(-5)}>Turn left</button>
-            <button onClick={() => viewer.current?.turn(5)}>Turn right</button>
-            <button onClick={() => viewer.current?.reset()}>Reset view</button>
-          </div>
-        </div>
-      )}
       <div className="lab-event gate-actions">
         <p role="status">{ready ? message : "Check in two cars. Try one offline."}</p>
         <div className="action-row">
@@ -181,6 +172,16 @@ export function CheckIn() {
             <button onClick={connect}>{online ? "Disconnect" : "Reconnect"}</button>}
         </div>
       </div>
+      {ready && (
+        <div className="lab-tools gate-tools">
+          <p>Drag sideways to turn</p>
+          <div className="action-row">
+            <button onClick={() => viewer.current?.turn(-5)}>Turn left</button>
+            <button onClick={() => viewer.current?.turn(5)}>Turn right</button>
+            <button onClick={() => viewer.current?.reset()}>Reset view</button>
+          </div>
+        </div>
+      )}
       {mode === "failed" && <p role="alert">3D unavailable. The picture shows the suggested plate before confirmation.</p>}
       {ready && (
         <div className="gate-log">

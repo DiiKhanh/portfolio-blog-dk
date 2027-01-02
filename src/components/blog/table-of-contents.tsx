@@ -3,25 +3,29 @@
 import { useEffect, useState } from "react";
 import type { TocHeading } from "@/lib/blog";
 
+/** In px from the top of the window. Headings reached through a link stop just above it. */
+const READING_LINE = 120;
+
 export function TableOfContents({ headings }: { headings: TocHeading[] }) {
     const [activeId, setActiveId] = useState("");
 
     useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const visible = entries
-                    .filter((entry) => entry.isIntersecting)
-                    .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-                if (visible.length > 0) setActiveId(visible[0].target.id);
-            },
-            { rootMargin: "-80px 0px -60% 0px" },
-        );
+        const targets = headings.flatMap(({ id }) => document.getElementById(id) ?? []);
+        // The section being read is the last one whose heading has passed the line below the masthead.
+        const markSection = () => {
+            // At the end of the page the last headings cannot rise to the line, so every visible one counts.
+            const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+            const line = atEnd ? window.innerHeight : READING_LINE;
+            setActiveId(targets.findLast((heading) => heading.getBoundingClientRect().top <= line)?.id ?? "");
+        };
 
-        for (const { id } of headings) {
-            const heading = document.getElementById(id);
-            if (heading) observer.observe(heading);
-        }
-        return () => observer.disconnect();
+        markSection();
+        window.addEventListener("scroll", markSection, { passive: true });
+        window.addEventListener("resize", markSection);
+        return () => {
+            window.removeEventListener("scroll", markSection);
+            window.removeEventListener("resize", markSection);
+        };
     }, [headings]);
 
     if (headings.length === 0) return null;

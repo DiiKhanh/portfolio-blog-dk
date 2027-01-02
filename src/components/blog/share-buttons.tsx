@@ -1,5 +1,6 @@
 "use client";
 
+import { CopyLabel } from "./copy-label";
 import { useCopyFeedback } from "./use-copy-feedback";
 
 interface ShareButtonsProps {
@@ -15,7 +16,7 @@ export function ShareButtons({ url, title }: ShareButtonsProps) {
     return (
         <div className="action-row post-share" role="group" aria-label="Share this post">
             <button type="button" className="quiet-control" onClick={() => copy(url)} aria-label="Copy link to clipboard">
-                {feedback || "Copy link"}
+                <CopyLabel idle="Copy link" feedback={feedback} />
             </button>
             <a className="quiet-control" href={twitterUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on X / Twitter">
                 X

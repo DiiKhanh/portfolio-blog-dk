@@ -24,6 +24,9 @@
   --press-in: 160ms;
   --press-out: 100ms;
   --arrow-time: 135ms;
+  --tint-time: 140ms;
+  --enter-time: 200ms;
+  --exit-time: 120ms;
 }
 
 .dark {
@@ -133,11 +136,31 @@ button, summary {
 }
 
 .masthead-links a[aria-current],
-body:has(#projects:target) .nav-work,
-body:has(#contact:target) .nav-contact {
+body:has(#projects:target):not(:has(.masthead-links [data-pending])) .nav-work,
+body:has(#contact:target):not(:has(.masthead-links [data-pending])) .nav-contact {
   color: var(--primary);
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
+}
+
+/* A page still on its way: its link takes the underline from the page being left. */
+:is(.masthead-links, .lab-scenes) a:has([data-pending]) {
+  color: var(--primary);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+}
+
+:is(.masthead-links, .lab-scenes):has([data-pending]) a[aria-current]:not(:has([data-pending])),
+body:has(.masthead-links [data-pending]) .lab-scenes a[aria-current] {
+  text-decoration-line: none;
+}
+
+.masthead-links:has([data-pending]) a[aria-current]:not(:has([data-pending])) {
+  color: var(--foreground);
+}
+
+.masthead a:active {
+  color: var(--primary);
 }
 
 .skip-link {
@@ -171,6 +194,28 @@ body:has(#contact:target) .nav-contact {
   background: var(--background-secondary);
 }
 
+/* Hidden instead of removed, so it can leave as well as arrive. */
+.back-to-top {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 20;
+}
+
+.back-to-top:not([data-visible]) {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity var(--exit-time) var(--ease-out),
+    transform var(--exit-time) var(--ease-out),
+    visibility 0s var(--exit-time);
+}
+
+.back-to-top[data-visible]:not(:active) {
+  transition: opacity var(--enter-time) var(--ease-out), transform var(--enter-time) var(--ease-out);
+}
+
 .eyebrow {
   color: var(--foreground-muted);
   font: 650 0.79rem/1.45 var(--font-mono);
@@ -183,6 +228,7 @@ body:has(#contact:target) .nav-contact {
   line-height: 1.04;
   letter-spacing: -0.028em;
   word-spacing: 0.025em;
+  text-wrap: balance;
 }
 
 .eyebrow + .display-heading {
@@ -199,6 +245,7 @@ body:has(#contact:target) .nav-contact {
   color: var(--foreground-muted);
   font-size: clamp(1.0625rem, 2.4vw, 1.25rem);
   line-height: 1.56;
+  text-wrap: pretty;
 }
 
 .section-rule {
@@ -233,16 +280,46 @@ body:has(#contact:target) .nav-contact {
   padding: 0.5rem 0.9rem;
   background: var(--primary);
   color: var(--on-primary);
-  transition: transform var(--press-out) var(--ease-out);
 }
 
-:is(.filled-action, .text-action):active {
+.filled-action:active {
   box-shadow: inset 0 0 0 2px currentColor;
 }
 
-.filled-action:active:not(:focus-visible) {
+/* A bare label has no edge of its own, so the press tint reaches past it on both sides. */
+.text-action:active:not(.cover-link), .lab button:active:not(.filled-action) {
+  background: var(--background-secondary);
+  box-shadow: -0.35rem 0 var(--background-secondary), 0.35rem 0 var(--background-secondary);
+}
+
+/* No colour change here: a filled action that becomes available would be unreadable halfway. */
+.filled-action {
+  transition: transform var(--press-out) var(--ease-out);
+}
+
+:where(.icon-control, .quiet-control, .tag-buttons button, .lab button:not(.filled-action)) {
+  transition:
+    transform var(--press-out) var(--ease-out),
+    opacity var(--enter-time) var(--ease-out),
+    background-color var(--tint-time) ease,
+    border-color var(--tint-time) ease;
+}
+
+:is(.filled-action, .icon-control, .quiet-control, .tag-buttons button, .lab button):active:not(:focus-visible, [aria-disabled="true"]) {
   transform: scale(0.97);
-  transition-duration: var(--press-in);
+  transition-duration: var(--press-in), var(--enter-time), 0s, 0s;
+}
+
+/* These answer a tap themselves, so the browser's grey flash would be a second answer. */
+:is(.filled-action, .text-action, .icon-control, .quiet-control, .tag-buttons button, .lab button, .cover-link, .masthead a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The link covers its whole card or row, whose other links sit above it. */
+.cover-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .action-arrow {
@@ -311,7 +388,7 @@ body:has(#contact:target) .nav-contact {
     transition: none !important;
   }
 
-  .filled-action:active:not(:focus-visible),
+  :is(.filled-action, .icon-control, .quiet-control, .tag-buttons button, .lab button):active:not(:focus-visible, [aria-disabled="true"]),
   .text-action:hover .action-arrow {
     transform: none;
   }

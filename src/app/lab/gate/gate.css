@@ -58,6 +58,12 @@
   background: center / cover url("/lab/gate/light.webp");
 }
 .dark .gate-poster { background-image: url("/lab/gate/dark.webp"); }
+.gate-scene[data-ready] .gate-poster {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms var(--ease-out), visibility 0s 400ms;
+}
 .gate-scene > canvas { display: block; touch-action: pan-y pinch-zoom; cursor: grab; }
 .gate-scene > canvas:active { cursor: grabbing; }
 .gate-scene:focus-visible { outline-offset: 2px; }
@@ -84,9 +90,9 @@
   border-top: 0.15cqw dashed #8b9884;
   font-size: 1.9cqw;
 }
-.gate-actions { gap: 0.75rem; }
+/* The message sits above the buttons, so neither its length nor a second button moves the first one. */
+.gate-actions { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
 .gate-actions p { max-width: 60ch; }
-.gate-actions button[aria-disabled="true"] { cursor: wait; }
 .gate-note { color: var(--foreground-muted); margin-block: 0.75rem; max-width: 65ch; }
 .gate-log { border-block: 1px solid var(--border); padding-block: 0.75rem; }
 .gate-log ol { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font: 0.9rem/1.65 var(--font-mono); }
@@ -100,7 +106,6 @@
   .gate-experiment .lab-heading { grid-column: 1; }
   .gate-actions {
     grid-area: 1 / 2;
-    flex-direction: column;
     align-items: flex-end;
     gap: 0.5rem;
     padding-block: 0 1rem;
@@ -108,6 +113,8 @@
   }
 }
 @media (max-width: 42rem) {
+  /* The message keeps two lines above the button, so the button holds its place through every step. */
+  .gate-actions p { min-height: 3rem; }
   .gate-scene { aspect-ratio: 3 / 5; }
   .gate-phone {
     width: 54%;

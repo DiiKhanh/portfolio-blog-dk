@@ -94,10 +94,10 @@ export function Experiment() {
 
   return (
     <>
-      <div className="lab-view" role="img"
+      <div className="lab-view" data-ready={ready || undefined} role="img"
         aria-label={`Parking lot as one camera reads it. Free: ${free}. Not sure: ${unsure || "none"}.`}>
+        <Plan along={along} height={height} readings={readings} />
         {active && <canvas ref={canvas} />}
-        {!ready && <Plan along={along} height={height} readings={readings} />}
       </div>
       {mode === "failed" && <p role="alert">3D unavailable. The plan still follows the camera.</p>}
       <div className="lab-sliders">

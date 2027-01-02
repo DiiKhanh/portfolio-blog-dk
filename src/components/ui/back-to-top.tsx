@@ -13,12 +13,11 @@ export function BackToTop({ threshold = 300 }: { threshold?: number }) {
         return () => window.removeEventListener("scroll", onScroll);
     }, [threshold]);
 
-    if (!visible) return null;
-
     return (
         <button
             type="button"
-            className="icon-control fixed bottom-3 right-3 z-20"
+            className="icon-control back-to-top"
+            data-visible={visible || undefined}
             onClick={() => {
                 document.getElementById("main-content")?.focus({ preventScroll: true });
                 window.scrollTo(0, 0);

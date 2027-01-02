@@ -1,9 +1,23 @@
 .project-card {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
   margin-top: 0.8rem;
   border: 1px solid var(--border);
   border-radius: 0.35rem;
+}
+
+.project-card .cover-link::after {
+  border-radius: inherit;
+}
+
+.project-card .text-action:not(.cover-link) {
+  position: relative;
+  z-index: 1;
+}
+
+.project-card:has(.cover-link:active) {
+  background: var(--background-secondary);
 }
 
 .project-card-copy {
@@ -276,6 +290,11 @@
   margin-top: 0.15rem;
   color: var(--foreground-muted);
   font-size: 0.9375rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card, .case-figure-frame { transition: border-color var(--tint-time) ease; }
+  .project-card:has(.cover-link:hover), .case-figure-frame:has(a:hover) { border-color: var(--primary); }
 }
 
 @media (max-width: 52rem) {
