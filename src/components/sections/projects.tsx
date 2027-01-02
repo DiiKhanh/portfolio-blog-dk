@@ -23,7 +23,7 @@ export function Projects() {
                         <div className="action-row mt-3">
                             <Link
                                 href={`/projects/${project.slug}`}
-                                className="text-action"
+                                className="text-action cover-link"
                                 aria-label={`View case study: ${project.title}`}
                             >
                                 View case study <ArrowRight size={16} className="action-arrow" aria-hidden="true" />

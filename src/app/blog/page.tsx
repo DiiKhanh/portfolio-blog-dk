@@ -37,7 +37,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
         <article className="featured-post">
             <p className="eyebrow">Latest</p>
             <h2 className="mt-1 text-2xl font-bold leading-tight">
-                <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                <Link className="cover-link" href={`/blog/${post.slug}`}>{post.title}</Link>
             </h2>
             <p className="mt-2 text-foreground-muted">{post.description}</p>
             <p className="eyebrow mt-3">
@@ -58,7 +58,7 @@ function PostRow({ post }: { post: BlogPost }) {
             <time className="eyebrow" dateTime={post.date}>{formatDate(post.date)}</time>
             <div>
                 <h3 className="text-lg font-semibold leading-snug">
-                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                    <Link className="cover-link" href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h3>
                 {post.series && <p className="eyebrow mt-1">{post.seriesTitle ?? post.series}</p>}
                 <p className="text-foreground-muted mt-1">{post.description}</p>
@@ -110,7 +110,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                 </div>
             )}
 
-            <section className="section-rule" aria-label="Posts">
+            <section className="section-rule post-list" aria-label="Posts">
                 <p className="eyebrow">
                     {posts.length === allPosts.length
                         ? `${posts.length} ${posts.length === 1 ? "post" : "posts"}`

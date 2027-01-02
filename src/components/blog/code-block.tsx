@@ -1,6 +1,7 @@
 "use client";
 
 import { highlight } from "sugar-high";
+import { CopyLabel } from "./copy-label";
 import { useCopyFeedback } from "./use-copy-feedback";
 
 interface CodeBlockProps {
@@ -19,7 +20,7 @@ export function CodeBlock({ children, language = "tsx", filename }: CodeBlockPro
             <div className="code-header">
                 <span className="eyebrow">{label}</span>
                 <button type="button" className="quiet-control" aria-label="Copy code" onClick={() => copy(rawCode.trim())}>
-                    {feedback || "Copy"}<span className="sr-only"> code</span>
+                    <CopyLabel idle="Copy" feedback={feedback} />
                 </button>
                 <span className="sr-only" role="status">{feedback}</span>
             </div>

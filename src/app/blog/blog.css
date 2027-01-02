@@ -33,12 +33,47 @@
   display: none;
 }
 
+/* The list on screen belongs to the previous tag. The delay keeps a quick answer from flickering. */
+@media (prefers-reduced-motion: no-preference) {
+  .post-list { transition: opacity var(--tint-time) ease; }
+
+  .blog-index:has([data-pending]) .post-list {
+    opacity: 0.45;
+    transition-delay: 120ms;
+  }
+}
+
 .tag-select select {
   min-width: 0;
   max-width: 100%;
   border: 1px solid var(--foreground-muted);
   background: var(--background);
   font-size: 1rem;
+}
+
+:is(.featured-post, .post-row) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The tint sits behind the text and reaches into the gutter, so the text keeps its column. */
+:is(.featured-post, .post-row)::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.75rem;
+  z-index: -1;
+  background: var(--background-secondary);
+  opacity: 0;
+  transition: opacity var(--tint-time) ease;
+}
+
+.featured-post::before {
+  inset-inline-start: 0;
+}
+
+:is(.featured-post, .post-row):has(.cover-link:active)::before {
+  opacity: 1;
+  transition-duration: 0s;
 }
 
 .featured-post {
@@ -92,14 +127,32 @@
 }
 
 .article-tags {
-  margin: 0.25rem 0 0.55rem;
+  gap: 1.1rem 0.5rem;
+  margin: 0.6rem 0 0.9rem;
+}
+
+.article-tags li {
+  padding: 0;
+  border: 0;
 }
 
 .article-tags a {
-  display: inline-flex;
-  align-items: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
+  display: block;
+  position: relative;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.2rem;
+}
+
+/* The chip stays small while its press area keeps 44px of height. */
+.article-tags a::after {
+  content: "";
+  position: absolute;
+  inset: -0.6rem -0.25rem;
+}
+
+.article-tags a:active {
+  background: var(--background-secondary);
 }
 
 .post-title {
@@ -121,7 +174,32 @@
 }
 
 .quiet-control:is(button) {
-  min-width: 5.75rem;
+  min-width: 6.25rem;
+}
+
+.copy-label {
+  display: inline-grid;
+  place-items: center;
+}
+
+.copy-label > * {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: opacity var(--press-in) var(--ease-out), filter var(--press-in) var(--ease-out);
+}
+
+.copy-idle[data-hidden] {
+  opacity: 0;
+  filter: blur(2px);
+}
+
+@starting-style {
+  .copy-feedback {
+    opacity: 0;
+    filter: blur(2px);
+  }
 }
 
 .post-rail {
@@ -253,6 +331,8 @@
 @media (hover: hover) and (pointer: fine) {
   .heading-anchor { opacity: 0; }
   .prose-blog :is(h2,h3):hover .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
+  :is(.featured-post, .post-row):has(.cover-link:hover)::before { opacity: 1; }
+  .article-tags a:hover { border-color: var(--primary); }
   .tag-buttons button:hover, .quiet-control:hover, .post-rail a:hover { background: var(--background-secondary); }
   .post-rail a:hover { color: var(--primary); }
 }
